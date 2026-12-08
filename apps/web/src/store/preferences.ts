@@ -18,6 +18,10 @@ export interface PreferencesState extends CardVisualSettings {
   readonly hintLevel: HintLevel;
   readonly seenTutorials: Readonly<Record<string, boolean>>;
   readonly savedGameConfigs: Readonly<Record<string, Record<string, unknown>>>;
+  readonly soundEnabled: boolean;
+  readonly volume: number;
+  readonly hapticsEnabled: boolean;
+  readonly analyticsOptOut: boolean;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setLanguage: (language: SupportedLanguage) => void;
@@ -26,6 +30,10 @@ export interface PreferencesState extends CardVisualSettings {
   setLargeCards: (enabled: boolean) => void;
   setColorblindSuits: (enabled: boolean) => void;
   setReducedMotion: (enabled: boolean) => void;
+  setSoundEnabled: (enabled: boolean) => void;
+  setVolume: (volume: number) => void;
+  setHapticsEnabled: (enabled: boolean) => void;
+  setAnalyticsOptOut: (optOut: boolean) => void;
   setHandLayout: (layout: HandLayout) => void;
   setHintLevel: (level: HintLevel) => void;
   markTutorialSeen: (gameId: string) => void;
@@ -40,6 +48,10 @@ export const usePreferencesStore = create<PreferencesState>()(
       language: 'en',
       handLayout: 'fan',
       hintLevel: 'basic',
+      soundEnabled: true,
+      volume: 0.6,
+      hapticsEnabled: true,
+      analyticsOptOut: false,
       seenTutorials: {},
       savedGameConfigs: {},
       setTheme: (theme) => set({ theme }),
@@ -51,6 +63,10 @@ export const usePreferencesStore = create<PreferencesState>()(
       setLargeCards: (largeCards) => set({ largeCards }),
       setColorblindSuits: (colorblindSuits) => set({ colorblindSuits }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+      setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
+      setVolume: (volume) => set({ volume }),
+      setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
+      setAnalyticsOptOut: (analyticsOptOut) => set({ analyticsOptOut }),
       setHandLayout: (handLayout) => set({ handLayout }),
       setHintLevel: (hintLevel) => set({ hintLevel }),
       markTutorialSeen: (gameId) =>

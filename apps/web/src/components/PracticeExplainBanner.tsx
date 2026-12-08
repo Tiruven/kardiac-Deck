@@ -29,7 +29,7 @@ export function PracticeExplainBanner<Action>({
         <button
           type="button"
           onClick={onContinue}
-          className="min-h-[36px] rounded-lg bg-sky-600 px-3 py-1 font-semibold text-white hover:bg-sky-500"
+          className="min-h-[36px] rounded-lg bg-sky-700 px-3 py-1 font-semibold text-white hover:bg-sky-500"
         >
           {t('solo.practice.continue')}
         </button>

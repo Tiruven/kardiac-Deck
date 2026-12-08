@@ -50,7 +50,7 @@ export function VisualControls() {
                 onClick={() => prefs.setAnimationSpeed(speed)}
                 className={`min-h-[38px] rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-sky-500 bg-sky-600 text-white'
+                    ? 'border-sky-500 bg-sky-700 text-white'
                     : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -76,7 +76,7 @@ export function VisualControls() {
                 onClick={() => prefs.setHandLayout(layout)}
                 className={`min-h-[38px] rounded-lg border px-2 py-1 text-xs font-semibold ${
                   active
-                    ? 'border-sky-500 bg-sky-600 text-white'
+                    ? 'border-sky-500 bg-sky-700 text-white'
                     : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -118,12 +118,55 @@ export function VisualControls() {
           />
         </label>
 
-        <label className="flex min-h-[40px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
           <span>{t('visuals.reducedMotion')}</span>
           <input
             type="checkbox"
             checked={prefs.reducedMotion}
             onChange={(e) => prefs.setReducedMotion(e.target.checked)}
+            className="h-4 w-4 accent-sky-600"
+          />
+        </label>
+
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <span>{t('visuals.sound')}</span>
+          <input
+            type="checkbox"
+            checked={prefs.soundEnabled}
+            onChange={(e) => prefs.setSoundEnabled(e.target.checked)}
+            className="h-4 w-4 accent-sky-600"
+          />
+        </label>
+
+        <label className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <span>{t('visuals.volume')}</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.1}
+            value={prefs.volume}
+            onChange={(e) => prefs.setVolume(Number(e.target.value))}
+            className="w-28 accent-sky-600"
+          />
+        </label>
+
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <span>{t('visuals.haptics')}</span>
+          <input
+            type="checkbox"
+            checked={prefs.hapticsEnabled}
+            onChange={(e) => prefs.setHapticsEnabled(e.target.checked)}
+            className="h-4 w-4 accent-sky-600"
+          />
+        </label>
+
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <span>{t('visuals.analyticsOptOut')}</span>
+          <input
+            type="checkbox"
+            checked={prefs.analyticsOptOut}
+            onChange={(e) => prefs.setAnalyticsOptOut(e.target.checked)}
             className="h-4 w-4 accent-sky-600"
           />
         </label>

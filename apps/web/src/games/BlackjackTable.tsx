@@ -312,7 +312,7 @@ export function BlackjackTable({
               className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
                 isRecommended
                   ? 'bg-amber-500 text-slate-950 ring-2 ring-amber-300 hover:bg-amber-400'
-                  : 'bg-sky-600 text-white hover:bg-sky-500'
+                  : 'bg-sky-700 text-white hover:bg-sky-500'
               }`}
             >
               {label}
@@ -324,7 +324,7 @@ export function BlackjackTable({
           <button
             type="button"
             onClick={() => setMatchNonce((n) => n + 1)}
-            className="min-h-[44px] rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+            className="min-h-[44px] rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
           >
             {t('games.blackjack.actions.newMatch')}
           </button>

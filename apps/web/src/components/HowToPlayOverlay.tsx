@@ -227,7 +227,7 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
             <button
               type="button"
               onClick={handleApplyStep}
-              className="mt-2 min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
+              className="mt-2 min-h-[44px] rounded-xl bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
             >
               {t('solo.tutorial.applyStep')}
             </button>
@@ -240,7 +240,7 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500"
+              className="min-h-[44px] rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500"
             >
               {t('solo.tutorial.finish')}
             </button>

@@ -32,6 +32,20 @@ export interface ServerSignalMessage {
   readonly timestamp: number;
 }
 
+export interface SpectatorChatMessage {
+  readonly id: string;
+  readonly userId: string;
+  readonly name: string;
+  readonly text: string;
+  readonly timestamp: number;
+}
+
+export interface AchievementUnlockedMessage {
+  readonly achievementId: string;
+  readonly titleKey: string;
+  readonly rewardTitleId: string | null;
+}
+
 export type ConnectionStatus = 'connected' | 'reconnecting' | 'disconnected';
 
 export const SPECTATOR_VIEWER_ID = '__spectator__';

@@ -5,8 +5,17 @@
     "nav": {
       "solo": "Solo Games",
       "lobby": "Multiplayer Lobby",
+      "social": "Social & Ranks",
       "profile": "Profile",
       "sandbox": "Demo Sandbox"
+    },
+    "a11y": {
+      "skipToContent": "Skip to main content"
+    },
+    "pwa": {
+      "offlineReady": "App ready for offline solo play",
+      "updateAvailable": "New update available",
+      "reload": "Reload"
     },
     "theme": {
       "label": "Theme",
@@ -16,8 +25,8 @@
     "language": {
       "label": "Language",
       "en": "English",
-      "fr": "French (later)",
-      "mfe": "Kreol (later)"
+      "fr": "Français",
+      "mfe": "Kreol Morisien"
     },
     "mobile": {
       "openSettings": "Settings & Lab",
@@ -51,6 +60,10 @@
     "largeCards": "Large cards",
     "colorblindSuits": "Colourblind-safe suits",
     "reducedMotion": "Reduced motion",
+    "sound": "Sound effects",
+    "volume": "Volume",
+    "haptics": "Haptic vibration",
+    "analyticsOptOut": "Opt out of anonymous analytics",
     "handLayout": {
       "label": "Hand layout",
       "fan": "Fan",
@@ -1014,6 +1027,106 @@
         "hurry_up": "Your turn!",
         "oops": "Oops!"
       }
+    },
+    "spectatorsBadge": "Watching: {{count}}",
+    "spectatorChat": {
+      "title": "Spectator Chat",
+      "placeholder": "Chat with other spectators..."
+    },
+    "achievementUnlocked": "Achievement Unlocked: {{title}}"
+  },
+  "social": {
+    "signInPrompt": "Sign in or play as a guest to manage friends and view leaderboards.",
+    "friendsTab": "Friends",
+    "leaderboardsTab": "Leaderboards",
+    "friendCodeLabel": "Your Friend Code: {{code}}",
+    "searchPlaceholder": "Search username or friend code...",
+    "searchButton": "Search",
+    "addFriend": "Add Friend",
+    "acceptFriend": "Accept",
+    "declineFriend": "Decline",
+    "blockUser": "Block",
+    "unblockUser": "Unblock",
+    "inviteRoom": "Invite",
+    "spectateFriend": "Spectate",
+    "noFriends": "No friends added yet. Search by name or friend code above.",
+    "invitesTitle": "Room Invites",
+    "joinInvite": "Join {{code}}",
+    "presence": {
+      "online": "Online",
+      "in_game": "In Game",
+      "offline": "Offline"
     }
+  },
+  "leaderboards": {
+    "title": "Leaderboards",
+    "scope": {
+      "global": "Global",
+      "friends": "Friends",
+      "weekly": "Weekly"
+    },
+    "allGames": "All Games",
+    "empty": "No ranked matches recorded yet.",
+    "columns": {
+      "rank": "#",
+      "player": "Player",
+      "wins": "Wins",
+      "winRate": "Win %",
+      "points": "Points"
+    }
+  },
+  "profile": {
+    "levelLabel": "Level {{level}}",
+    "totalGamesLabel": "Total Games: {{count}}",
+    "bestStreakLabel": "Best Streak: {{count}}",
+    "displayedTitle": "Displayed Title",
+    "noTitle": "None",
+    "achievementsTitle": "Achievements ({{unlocked}}/{{total}})",
+    "recentMatchesTitle": "Recent Matches",
+    "verifyReplay": "Verify Replay",
+    "replayVerified": "Replay Verified! Seed {{seed}} reproduced exact final scores ({{actions}} actions).",
+    "replayMismatch": "Replay mismatch detected.",
+    "moderationTitle": "Moderation Reports",
+    "markReviewed": "Mark Reviewed",
+    "dismissReport": "Dismiss",
+    "noReports": "No open reports."
+  },
+  "titles": {
+    "novice_dealer": "Novice Dealer",
+    "card_shark": "Card Shark",
+    "kapot_master": "Kapot Master",
+    "sharp_snapper": "Sharp Snapper",
+    "prezidan": "Prezidan",
+    "dutch_caller": "Dutch Caller",
+    "poker_pro": "Poker Pro",
+    "mauritian_legend": "Mauritian Legend"
+  },
+  "achievements": {
+    "first_match": { "title": "First Shuffle", "desc": "Complete your first online match." },
+    "first_win": { "title": "First Victory", "desc": "Win your first online match." },
+    "five_matches": { "title": "Regular Player", "desc": "Complete 5 online matches." },
+    "ten_wins": { "title": "Card Shark", "desc": "Win 10 online matches." },
+    "twenty_five_matches": { "title": "Table Veteran", "desc": "Complete 25 online matches." },
+    "hot_streak": { "title": "Hot Streak", "desc": "Win 3 matches in a row." },
+    "blackjack_natural": { "title": "Natural 21", "desc": "Hit a natural Blackjack." },
+    "blackjack_veteran": { "title": "21 Veteran", "desc": "Win 5 Blackjack matches." },
+    "go_fish_collector": { "title": "Book Collector", "desc": "Complete 5 Go Fish books." },
+    "solitaire_solver": { "title": "Klondike Master", "desc": "Win a game of Solitaire." },
+    "holdem_pot": { "title": "Pot Winner", "desc": "Win a Texas Hold'em pot." },
+    "holdem_shark": { "title": "Hold'em Pro", "desc": "Win 5 Texas Hold'em matches." },
+    "bluff_buster": { "title": "Bluff Buster", "desc": "Catch a player cheating in Cheat." },
+    "cheat_champion": { "title": "Poker Face", "desc": "Win 3 Cheat matches." },
+    "sharp_snapper": { "title": "Sharp Snapper", "desc": "Land 3 successful snaps in Dutch." },
+    "dutch_victor": { "title": "Dutch Caller", "desc": "Win after calling Dutch." },
+    "dutch_master": { "title": "Memory Maestro", "desc": "Win 5 Dutch matches." },
+    "prezidan_forever": { "title": "Prezidan Forever", "desc": "Finish as Prezidan 3 times." },
+    "prezidan_winner": { "title": "Hierarchy Ruler", "desc": "Win 5 Prezidan matches." },
+    "satat_trick_taker": { "title": "Trick Taker", "desc": "Win 10 tricks in Satat." },
+    "kapot_master": { "title": "Kapot Master", "desc": "Win a 7-0 or 13-0 Kapot in Satat." },
+    "satat_signaler": { "title": "Table Tactician", "desc": "Send 5 table signals in Satat." },
+    "trump_caller": { "title": "Trump Maker", "desc": "Call trump 3 times in Satat." },
+    "romi_winner": { "title": "Romi Melder", "desc": "Win a Romi match." },
+    "famme_p_survivor": { "title": "Odd Queen Dodger", "desc": "Win a Famme P match." },
+    "mauritian_legend": { "title": "Mauritian Legend", "desc": "Win 25 online matches across any games." }
   }
 }

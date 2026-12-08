@@ -238,7 +238,7 @@ export function TexasHoldemTable({
               key={idx}
               type="button"
               onClick={() => dispatch(action)}
-              className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-500"
+              className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white hover:bg-sky-500"
             >
               {label}
             </button>

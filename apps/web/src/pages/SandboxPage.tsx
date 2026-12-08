@@ -147,7 +147,7 @@ export function SandboxPage() {
             <button
               type="button"
               onClick={() => setMobileDrawerOpen((o) => !o)}
-              className="min-h-[38px] rounded-lg bg-sky-600 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-500 lg:hidden"
+              className="min-h-[38px] rounded-lg bg-sky-700 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-500 lg:hidden"
             >
               {mobileDrawerOpen ? t('app.mobile.closeSettings') : t('app.mobile.openSettings')}
             </button>
@@ -292,7 +292,7 @@ export function SandboxPage() {
               <button
                 type="button"
                 onClick={() => sandbox.newMatch()}
-                className="min-h-[40px] rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                className="min-h-[40px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500"
               >
                 {t('sandbox.newMatch')}
               </button>

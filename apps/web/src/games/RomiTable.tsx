@@ -222,7 +222,7 @@ export function RomiTable({ config, seatCount, botDifficulty, isRanked }: RomiTa
           <button
             type="button"
             onClick={() => dispatch({ type: 'draw_stock', player: HUMAN_ID })}
-            className="min-h-[40px] rounded-xl bg-sky-600 px-4 py-1.5 text-xs font-bold text-white"
+            className="min-h-[40px] rounded-xl bg-sky-700 px-4 py-1.5 text-xs font-bold text-white"
           >
             {t('games.romi.drawStock')}
           </button>
@@ -244,7 +244,7 @@ export function RomiTable({ config, seatCount, botDifficulty, isRanked }: RomiTa
               onClick={() =>
                 dispatch({ type: 'meld', player: HUMAN_ID, kind: 'set', cardIds: selectedIds })
               }
-              className="min-h-[40px] rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+              className="min-h-[40px] rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-50"
             >
               {t('games.romi.meldSet')}
             </button>
@@ -254,7 +254,7 @@ export function RomiTable({ config, seatCount, botDifficulty, isRanked }: RomiTa
               onClick={() =>
                 dispatch({ type: 'meld', player: HUMAN_ID, kind: 'run', cardIds: selectedIds })
               }
-              className="min-h-[40px] rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+              className="min-h-[40px] rounded-xl bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-50"
             >
               {t('games.romi.meldRun')}
             </button>
@@ -274,7 +274,7 @@ export function RomiTable({ config, seatCount, botDifficulty, isRanked }: RomiTa
           <button
             type="button"
             onClick={() => dispatch({ type: 'next_round', player: HUMAN_ID })}
-            className="min-h-[40px] rounded-xl bg-emerald-600 px-5 py-1.5 text-xs font-bold text-white"
+            className="min-h-[40px] rounded-xl bg-emerald-700 px-5 py-1.5 text-xs font-bold text-white"
           >
             {t('sandbox.newMatch')}
           </button>

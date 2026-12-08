@@ -195,7 +195,7 @@ export function DutchTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'peek_initial', player: HUMAN_ID, indices: [0, 1] })}
-            className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white"
+            className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white"
           >
             {t('games.dutch.confirmPeek')}
           </button>
@@ -204,7 +204,7 @@ export function DutchTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'draw_stock', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white"
+            className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white"
           >
             {t('games.dutch.drawStock')}
           </button>
@@ -249,7 +249,7 @@ export function DutchTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'close_snap_window', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
+            className="min-h-[42px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
           >
             {t('games.dutch.closeSnap')}
           </button>
@@ -258,7 +258,7 @@ export function DutchTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'next_round', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
+            className="min-h-[42px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
           >
             {t('sandbox.nextRound')}
           </button>

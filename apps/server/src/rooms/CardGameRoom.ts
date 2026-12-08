@@ -30,11 +30,13 @@ import {
   type ServerGameStateMessage,
   type ServerHintResponseMessage,
   type ServerSignalMessage,
+  type SpectatorChatMessage,
   type SpectatorInfo,
   type TurnTimerState,
   type UserProfile,
 } from '@card-game/shared';
 import type { AuthService } from '../auth.js';
+import type { MetaService } from '../meta.js';
 import type { PresenceService } from '../presence.js';
 import { MatchPersistenceService } from '../persistence.js';
 import type { RoomDirectory } from './RoomDirectory.js';
@@ -44,6 +46,7 @@ export interface CardGameRoomCreateOptions {
   readonly presence: PresenceService;
   readonly directory: RoomDirectory;
   readonly persistence?: MatchPersistenceService;
+  readonly meta?: MetaService;
   readonly lobbySettings?: Partial<LobbySettings>;
   readonly gameConfig?: Record<string, unknown>;
   readonly turnTimerOverrideMs?: number;
@@ -82,6 +85,7 @@ export class CardGameRoom extends Room {
   private presenceService!: PresenceService;
   private directory!: RoomDirectory;
   private persistence!: MatchPersistenceService;
+  private meta?: MetaService;
 
   private code = '';
   private hostId = '';
@@ -123,6 +127,7 @@ export class CardGameRoom extends Room {
     this.presenceService = options.presence;
     this.directory = options.directory;
     this.persistence = options.persistence ?? new MatchPersistenceService();
+    this.meta = options.meta;
     this.turnTimerOverrideMs = options.turnTimerOverrideMs;
     this.reconnectGraceOverrideMs = options.reconnectGraceOverrideMs;
     this.snapWindowOverrideMs = options.snapWindowOverrideMs;
@@ -264,7 +269,9 @@ export class CardGameRoom extends Room {
         connected: true,
         botControlled: false,
         timeoutCount: 0,
+        selectedTitleId: authUser.selectedTitleId ?? null,
       };
+      this.syncSeatTeams();
       if (!this.hostId) {
         this.hostId = authUser.id;
       }
@@ -627,6 +634,7 @@ export class CardGameRoom extends Room {
         gameId: mod.id,
         config: this.gameConfig,
         seed: this.matchSeed,
+        playerIds,
         startedAt: new Date(),
       });
 
@@ -803,7 +811,9 @@ export class CardGameRoom extends Room {
         connected: true,
         botControlled: false,
         timeoutCount: 0,
+        selectedTitleId: user.selectedTitleId ?? null,
       };
+      this.syncSeatTeams();
       if (!this.hostId) {
         this.hostId = user.id;
       }
@@ -1006,11 +1016,96 @@ export class CardGameRoom extends Room {
         }
       }
     });
+
+    this.onMessage('spectator_chat', async (client, payload: { text?: string }) => {
+      const user = this.userBySessionId.get(client.sessionId);
+      if (!user || !payload?.text) return;
+      const isSpectator = this.spectators.some((sp) => sp.userId === user.id);
+      if (!isSpectator) return;
+
+      const rate = await this.presenceService.consumeRateLimit(`spec-chat:${user.id}`, 10, 10_000);
+      if (!rate.allowed) {
+        client.send('room_error', { code: 'CHAT_RATE_LIMITED' });
+        return;
+      }
+      const clean = censorText(payload.text.trim().slice(0, 200));
+      if (!clean) return;
+
+      const message: SpectatorChatMessage = {
+        id: randomUUID(),
+        userId: user.id,
+        name: user.name,
+        text: clean,
+        timestamp: Date.now(),
+      };
+      for (const sp of this.spectators) {
+        if (this.meta?.isBlocked(sp.userId, user.id)) continue;
+        this.clientsByUserId.get(sp.userId)?.send('spectator_chat', message);
+      }
+    });
+  }
+
+  private async finalizeMatch(lastAckSeq?: number): Promise<void> {
+    if (!this.gameModule || !this.gameState) return;
+    this.clearTurnTimer();
+    this.status = 'ended';
+
+    const scoresMap = this.gameModule.scoreRound(this.gameState);
+    const activeSeats = this.seats.filter((s) => s.userId !== null);
+    const maxScore = Math.max(0, ...activeSeats.map((s) => scoresMap[s.userId!] ?? 0));
+
+    const completedPlayers = activeSeats.map((s) => {
+      const score = scoresMap[s.userId!] ?? 0;
+      return {
+        userId: s.userId,
+        seat: s.seatIndex,
+        score,
+        result: score >= maxScore && maxScore > 0 ? 'win' : 'loss',
+        isBot: s.isBot,
+      };
+    });
+
+    await this.persistence.completeMatch({
+      matchId: this.matchId,
+      endedAt: new Date(),
+      unrankedDueToHint: this.hintUsedInMatch,
+      players: completedPlayers,
+    });
+
+    if (this.meta) {
+      const events = this.persistence.getMatchEvents(this.matchId);
+      const unlockedMap = this.meta.recordMatchCompletion({
+        gameId: this.gameModule.id,
+        unrankedDueToHint: this.hintUsedInMatch,
+        players: completedPlayers,
+        events,
+      });
+      for (const [uid, list] of unlockedMap.entries()) {
+        const targetClient = this.clientsByUserId.get(uid);
+        if (!targetClient) continue;
+        for (const ach of list) {
+          targetClient.send('achievement_unlocked', {
+            achievementId: ach.id,
+            titleKey: ach.titleKey,
+            rewardTitleId: ach.rewardTitleId,
+          });
+        }
+      }
+    }
+
+    for (const s of this.seats) {
+      if (s.userId && !s.isBot) {
+        await this.presenceService.setStatus(s.userId, 'online');
+      }
+    }
+    this.broadcastSnapshot();
+    this.sendGameStateToAll(lastAckSeq);
   }
 
   private async applyEngineAction(action: unknown, lastAckSeq?: number): Promise<void> {
     if (!this.gameModule || !this.gameState || !this.gameRng) return;
 
+    this.persistence.recordAction(this.matchId, action);
     const applied = this.gameModule.apply(this.gameState, action, this.gameRng);
     this.gameState = applied.state;
 
@@ -1037,43 +1132,7 @@ export class CardGameRoom extends Room {
     }
 
     if (this.gameModule.isMatchOver(this.gameState, this.gameConfig)) {
-      this.clearTurnTimer();
-      this.status = 'ended';
-
-      const viewData = sampleView.data as { scores?: Record<string, number> } | undefined;
-      const scoresMap = viewData?.scores ?? {};
-      const maxScore = Math.max(
-        0,
-        ...this.seats
-          .filter((s) => s.userId !== null)
-          .map((s) => scoresMap[s.userId!] ?? 0),
-      );
-
-      await this.persistence.completeMatch({
-        matchId: this.matchId,
-        endedAt: new Date(),
-        unrankedDueToHint: this.hintUsedInMatch,
-        players: this.seats
-          .filter((s) => s.userId !== null)
-          .map((s) => {
-            const score = scoresMap[s.userId!] ?? 0;
-            return {
-              userId: s.userId,
-              seat: s.seatIndex,
-              score,
-              result: score >= maxScore && maxScore > 0 ? 'win' : 'loss',
-              isBot: s.isBot,
-            };
-          }),
-      });
-
-      for (const s of this.seats) {
-        if (s.userId && !s.isBot) {
-          await this.presenceService.setStatus(s.userId, 'online');
-        }
-      }
-      this.broadcastSnapshot();
-      this.sendGameStateToAll(lastAckSeq);
+      await this.finalizeMatch(lastAckSeq);
       return;
     }
 
@@ -1111,6 +1170,7 @@ export class CardGameRoom extends Room {
         this.gameRng,
       );
 
+      this.persistence.recordAction(this.matchId, chosen);
       const applied = this.gameModule.apply(this.gameState, chosen, this.gameRng);
       this.gameState = applied.state;
       await this.persistence.appendEvents(this.matchId, applied.events);
@@ -1122,40 +1182,7 @@ export class CardGameRoom extends Room {
       }
 
       if (this.gameModule.isMatchOver(this.gameState, this.gameConfig)) {
-        this.status = 'ended';
-        const endView = this.gameModule.viewFor(this.gameState, SPECTATOR_VIEWER_ID);
-        const scoresMap =
-          (endView.data as { scores?: Record<string, number> } | undefined)?.scores ?? {};
-        const maxScore = Math.max(
-          0,
-          ...this.seats
-            .filter((s) => s.userId !== null)
-            .map((s) => scoresMap[s.userId!] ?? 0),
-        );
-        await this.persistence.completeMatch({
-          matchId: this.matchId,
-          endedAt: new Date(),
-          unrankedDueToHint: this.hintUsedInMatch,
-          players: this.seats
-            .filter((s) => s.userId !== null)
-            .map((s) => {
-              const score = scoresMap[s.userId!] ?? 0;
-              return {
-                userId: s.userId,
-                seat: s.seatIndex,
-                score,
-                result: score >= maxScore && maxScore > 0 ? 'win' : 'loss',
-                isBot: s.isBot,
-              };
-            }),
-        });
-        for (const s of this.seats) {
-          if (s.userId && !s.isBot) {
-            await this.presenceService.setStatus(s.userId, 'online');
-          }
-        }
-        this.broadcastSnapshot();
-        this.sendGameStateToAll(lastAckSeq);
+        await this.finalizeMatch(lastAckSeq);
         return;
       }
     }

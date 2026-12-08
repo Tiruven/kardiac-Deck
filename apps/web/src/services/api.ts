@@ -1,6 +1,18 @@
 import { Client } from 'colyseus.js';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { AuthSession, PublicRoomSummary, UserProfile } from '@card-game/shared';
+import type {
+  AdminReportEntry,
+  AuthSession,
+  FriendSummary,
+  LeaderboardEntry,
+  LeaderboardScope,
+  MatchReplayResult,
+  PlayerMetaProfile,
+  PublicRoomSummary,
+  RoomInvite,
+  TitleDefinition,
+  UserProfile,
+} from '@card-game/shared';
 
 export const API_URL =
   (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:2567';
@@ -118,6 +130,110 @@ export const api = {
     return apiRequest<{ room: PublicRoomSummary }>('/api/rooms/quick-play', {
       method: 'POST',
       body: JSON.stringify({ gameId }),
+    });
+  },
+
+  getFriends(token: string): Promise<{ friends: FriendSummary[]; invites: RoomInvite[] }> {
+    return apiRequest<{ friends: FriendSummary[]; invites: RoomInvite[] }>('/api/friends', { token });
+  },
+
+  searchUsers(
+    token: string,
+    q: string,
+  ): Promise<{
+    users: Array<{
+      userId: string;
+      name: string;
+      avatar: string;
+      friendCode: string;
+      selectedTitleId: string | null;
+    }>;
+  }> {
+    return apiRequest(`/api/friends/search?q=${encodeURIComponent(q)}`, { token });
+  },
+
+  sendFriendRequest(token: string, target: string): Promise<{ ok: boolean; status: string }> {
+    return apiRequest('/api/friends/request', {
+      method: 'POST',
+      token,
+      body: JSON.stringify({ target }),
+    });
+  },
+
+  respondFriendRequest(token: string, fromUserId: string, accept: boolean): Promise<{ ok: boolean }> {
+    return apiRequest('/api/friends/respond', {
+      method: 'POST',
+      token,
+      body: JSON.stringify({ fromUserId, accept }),
+    });
+  },
+
+  blockUser(token: string, targetUserId: string, unblock = false): Promise<{ ok: boolean }> {
+    return apiRequest('/api/friends/block', {
+      method: 'POST',
+      token,
+      body: JSON.stringify({ targetUserId, unblock }),
+    });
+  },
+
+  sendInvite(
+    token: string,
+    payload: { toUserId: string; roomId: string; roomCode: string; gameId: string },
+  ): Promise<{ ok: boolean; invite: RoomInvite }> {
+    return apiRequest('/api/friends/invite', {
+      method: 'POST',
+      token,
+      body: JSON.stringify(payload),
+    });
+  },
+
+  getMetaProfile(
+    token: string,
+  ): Promise<{ profile: PlayerMetaProfile | null; titles: TitleDefinition[] }> {
+    return apiRequest('/api/meta/profile', { token });
+  },
+
+  selectTitle(token: string, titleId: string | null): Promise<{ ok: boolean; user: UserProfile }> {
+    return apiRequest('/api/meta/title', {
+      method: 'POST',
+      token,
+      body: JSON.stringify({ titleId }),
+    });
+  },
+
+  getLeaderboard(
+    params: { scope: LeaderboardScope; gameId?: string },
+    token?: string | null,
+  ): Promise<{ entries: LeaderboardEntry[] }> {
+    const query = new URLSearchParams({
+      scope: params.scope,
+      gameId: params.gameId ?? 'all',
+    }).toString();
+    return apiRequest(`/api/leaderboards?${query}`, { token });
+  },
+
+  getMatchReplay(matchId: string): Promise<{ replay: MatchReplayResult }> {
+    return apiRequest(`/api/matches/${encodeURIComponent(matchId)}/replay`);
+  },
+
+  getAdminReports(): Promise<{ reports: AdminReportEntry[] }> {
+    return apiRequest('/api/admin/reports');
+  },
+
+  updateAdminReport(
+    id: string,
+    status: 'open' | 'reviewed' | 'dismissed',
+  ): Promise<{ report: AdminReportEntry }> {
+    return apiRequest(`/api/admin/reports/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  },
+
+  sendTelemetry(type: string, payload: Record<string, unknown>): Promise<{ ok: boolean }> {
+    return apiRequest('/api/telemetry/event', {
+      method: 'POST',
+      body: JSON.stringify({ type, payload }),
     });
   },
 };

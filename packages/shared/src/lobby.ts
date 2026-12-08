@@ -193,6 +193,8 @@ export interface UserProfile {
   readonly avatar: string;
   readonly language: 'en' | 'fr' | 'mfe';
   readonly isGuest: boolean;
+  readonly friendCode?: string;
+  readonly selectedTitleId?: string | null;
   readonly email?: string | null;
   readonly preferredSettings: Record<string, unknown>;
 }
@@ -214,6 +216,7 @@ export interface RoomSeat {
   readonly botControlled?: boolean;
   readonly timeoutCount?: number;
   readonly team?: 'A' | 'B' | null;
+  readonly selectedTitleId?: string | null;
 }
 
 export interface SpectatorInfo {

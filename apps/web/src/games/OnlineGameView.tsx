@@ -18,6 +18,7 @@ import type { Hint } from '@card-game/hints';
 import {
   SATAT_SIGNALS,
   isHiddenCard,
+  type AchievementUnlockedMessage,
   type ConnectionStatus,
   type EmoteId,
   type QuickPhraseId,
@@ -28,11 +29,13 @@ import {
   type ServerHintResponseMessage,
   type ServerRoomErrorMessage,
   type ServerSignalMessage,
+  type SpectatorChatMessage,
 } from '@card-game/shared';
 import { Card, Hand, Pile } from '@card-game/ui-cards';
 import { createColyseusClient } from '../services/api.js';
 import { useAuthStore } from '../store/auth.js';
 import { usePreferencesStore } from '../store/preferences.js';
+import { playUiSound, triggerHaptic } from '../utils/feedback.js';
 import { TimerRing } from '../components/TimerRing.js';
 import { EmoteBar } from '../components/EmoteBar.js';
 import { formatCardAriaLabel } from '../utils/cardLabel.js';
@@ -78,6 +81,9 @@ export function OnlineGameView({
   const [mutedUserIds, setMutedUserIds] = useState<Set<string>>(() => new Set());
   const [reportedIds, setReportedIds] = useState<Set<string>>(() => new Set());
   const [chatText, setChatText] = useState('');
+  const [specChatText, setSpecChatText] = useState('');
+  const [specMessages, setSpecMessages] = useState<SpectatorChatMessage[]>([]);
+  const [unlockedToast, setUnlockedToast] = useState<AchievementUnlockedMessage | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showPokerRankings, setShowPokerRankings] = useState(false);
   const [selectedCardIds, setSelectedCardIds] = useState<string[]>([]);
@@ -114,6 +120,21 @@ export function OnlineGameView({
 
     room.onMessage('satat_signal', (msg: ServerSignalMessage) => {
       setSatatSignals((prev) => [...prev, msg].slice(-6));
+      const { soundEnabled, volume, hapticsEnabled } = usePreferencesStore.getState();
+      playUiSound('signal', soundEnabled, volume);
+      triggerHaptic(30, hapticsEnabled);
+    });
+
+    room.onMessage('spectator_chat', (msg: SpectatorChatMessage) => {
+      setSpecMessages((prev) => [...prev, msg].slice(-30));
+    });
+
+    room.onMessage('achievement_unlocked', (msg: AchievementUnlockedMessage) => {
+      setUnlockedToast(msg);
+      const { soundEnabled, volume, hapticsEnabled } = usePreferencesStore.getState();
+      playUiSound('achievement', soundEnabled, volume);
+      triggerHaptic([40, 30, 60], hapticsEnabled);
+      setTimeout(() => setUnlockedToast(null), 5000);
     });
 
     room.onLeave(() => {
@@ -775,7 +796,7 @@ export function OnlineGameView({
                 onClick={() =>
                   sendAction({ type: 'meld', player: user.id, kind: 'set', cardIds: selectedCardIds })
                 }
-                className="min-h-[36px] rounded-xl bg-emerald-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+                className="min-h-[36px] rounded-xl bg-emerald-700 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
               >
                 {t('games.romi.meldSet')}
               </button>
@@ -785,7 +806,7 @@ export function OnlineGameView({
                 onClick={() =>
                   sendAction({ type: 'meld', player: user.id, kind: 'run', cardIds: selectedCardIds })
                 }
-                className="min-h-[36px] rounded-xl bg-emerald-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+                className="min-h-[36px] rounded-xl bg-emerald-700 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
               >
                 {t('games.romi.meldRun')}
               </button>
@@ -951,6 +972,11 @@ export function OnlineGameView({
               {t('multiplayer.unrankedByHint')}
             </span>
           ) : null}
+          {snapshot.spectators.length > 0 ? (
+            <span className="rounded-full bg-slate-200 px-2 py-0.5 font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+              {t('multiplayer.spectatorsBadge', { count: snapshot.spectators.length })}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-2">
@@ -982,6 +1008,15 @@ export function OnlineGameView({
         </div>
       ) : null}
 
+      {unlockedToast ? (
+        <div
+          role="status"
+          className="animate-bounce rounded-2xl border border-amber-400 bg-amber-100 px-4 py-2 text-center text-xs font-extrabold text-amber-950"
+        >
+          {t('multiplayer.achievementUnlocked', { title: t(unlockedToast.titleKey) })}
+        </div>
+      ) : null}
+
       {errorMsg ? (
         <div role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800">
           {errorMsg}
@@ -1005,7 +1040,7 @@ export function OnlineGameView({
               type="button"
               disabled={pendingSeq !== null}
               onClick={() => sendAction(act)}
-              className="min-h-[40px] rounded-xl bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-500 disabled:opacity-50"
+              className="min-h-[40px] rounded-xl bg-sky-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-500 disabled:opacity-50"
             >
               {formatActionLabel(act)}
             </button>
@@ -1052,7 +1087,13 @@ export function OnlineGameView({
                 return (
                   <li key={s.seatIndex} className="flex items-center justify-between gap-2">
                     <span className="font-semibold">
-                      {s.name} {s.botControlled && !s.isBot ? `(${t('lobby.room.botBadge')})` : ''}
+                      {s.name}{' '}
+                      {s.selectedTitleId ? (
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                          {t(`titles.${s.selectedTitleId}`)}
+                        </span>
+                      ) : null}{' '}
+                      {s.botControlled && !s.isBot ? `(${t('lobby.room.botBadge')})` : ''}
                     </span>
                     {!isSelf && !s.isBot ? (
                       <div className="flex gap-1">
@@ -1109,7 +1150,43 @@ export function OnlineGameView({
               />
               <button
                 type="submit"
-                className="min-h-[34px] rounded-lg bg-sky-600 px-3 font-semibold text-white"
+                className="min-h-[34px] rounded-lg bg-sky-700 px-3 font-semibold text-white"
+              >
+                {t('lobby.room.sendChat')}
+              </button>
+            </form>
+          </section>
+        ) : null}
+
+        {snapshot.spectators.some((sp) => sp.userId === user?.id) ? (
+          <section className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="font-bold">{t('multiplayer.spectatorChat.title')}</h3>
+            <ul className="flex max-h-24 flex-col gap-1 overflow-y-auto">
+              {specMessages.map((msg) => (
+                <li key={msg.id}>
+                  <strong>{msg.name}:</strong> {msg.text}
+                </li>
+              ))}
+            </ul>
+            <form
+              className="flex gap-1.5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!specChatText.trim()) return;
+                room.send('spectator_chat', { text: specChatText });
+                setSpecChatText('');
+              }}
+            >
+              <input
+                type="text"
+                value={specChatText}
+                onChange={(e) => setSpecChatText(e.target.value)}
+                placeholder={t('multiplayer.spectatorChat.placeholder')}
+                className="min-h-[34px] flex-1 rounded-lg border border-slate-300 bg-white px-2 text-xs dark:border-slate-700 dark:bg-slate-800"
+              />
+              <button
+                type="submit"
+                className="min-h-[34px] rounded-lg bg-sky-700 px-3 font-semibold text-white"
               >
                 {t('lobby.room.sendChat')}
               </button>

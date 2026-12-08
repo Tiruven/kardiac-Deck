@@ -34,4 +34,17 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react')) return 'react-vendor';
+          if (id.includes('node_modules/framer-motion')) return 'motion';
+          if (id.includes('node_modules/colyseus.js')) return 'colyseus';
+          if (id.includes('packages/engine')) return 'engine';
+          return undefined;
+        },
+      },
+    },
+  },
 });

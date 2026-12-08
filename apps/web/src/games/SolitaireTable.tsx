@@ -152,7 +152,7 @@ export function SolitaireTable({
             <button
               type="button"
               onClick={() => runAction({ type: 'auto_complete', player: HUMAN_ID })}
-              className="min-h-[34px] rounded-lg bg-emerald-600 px-3 py-1 font-bold text-white hover:bg-emerald-500"
+              className="min-h-[34px] rounded-lg bg-emerald-700 px-3 py-1 font-bold text-white hover:bg-emerald-500"
             >
               {t('games.solitaire.actions.autoComplete')}
             </button>

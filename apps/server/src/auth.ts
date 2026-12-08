@@ -38,6 +38,7 @@ function verifyPassword(password: string, stored: string): boolean {
 export class AuthService {
   private readonly usersById = new Map<string, StoredUser>();
   private readonly userIdByEmail = new Map<string, string>();
+  private readonly userIdByFriendCode = new Map<string, string>();
   private readonly secret: string;
   private readonly supabase: SupabaseClient | null;
 
@@ -88,16 +89,20 @@ export class AuthService {
       ? this.assertValidName(name)
       : `Guest-${id.slice(0, 4).toUpperCase()}`;
 
+    const friendCode = id.slice(0, 6).toUpperCase();
     const profile: UserProfile = {
       id,
       name: cleanName,
       avatar: 'spade',
       language,
       isGuest: true,
+      friendCode,
+      selectedTitleId: null,
       email: null,
       preferredSettings: {},
     };
     this.usersById.set(id, { profile, passwordHash: null });
+    this.userIdByFriendCode.set(friendCode, id);
     return { token: this.signToken(id), user: profile };
   }
 
@@ -118,17 +123,21 @@ export class AuthService {
     const defaultName = normalizedEmail.split('@')[0] || 'Player';
     const cleanName = this.assertValidName(name ?? defaultName);
     const id = randomUUID();
+    const friendCode = id.slice(0, 6).toUpperCase();
     const profile: UserProfile = {
       id,
       name: cleanName,
       avatar: 'spade',
       language,
       isGuest: false,
+      friendCode,
+      selectedTitleId: null,
       email: normalizedEmail,
       preferredSettings: {},
     };
     this.usersById.set(id, { profile, passwordHash: hashPassword(password) });
     this.userIdByEmail.set(normalizedEmail, id);
+    this.userIdByFriendCode.set(friendCode, id);
     return { token: this.signToken(id), user: profile };
   }
 
@@ -157,17 +166,21 @@ export class AuthService {
     }
     const cleanName = this.assertValidName(displayName ?? normalizedEmail.split('@')[0] ?? 'Player');
     const id = randomUUID();
+    const friendCode = id.slice(0, 6).toUpperCase();
     const profile: UserProfile = {
       id,
       name: cleanName,
       avatar: 'heart',
       language: 'en',
       isGuest: false,
+      friendCode,
+      selectedTitleId: null,
       email: normalizedEmail,
       preferredSettings: {},
     };
     this.usersById.set(id, { profile, passwordHash: null });
     this.userIdByEmail.set(normalizedEmail, id);
+    this.userIdByFriendCode.set(friendCode, id);
     return { token: this.signToken(id), user: profile };
   }
 
@@ -203,6 +216,37 @@ export class AuthService {
 
   getProfile(userId: string): UserProfile | null {
     return this.usersById.get(userId)?.profile ?? null;
+  }
+
+  findUserByFriendCode(code: string): UserProfile | null {
+    const clean = code.trim().toUpperCase();
+    const id = this.userIdByFriendCode.get(clean);
+    return id ? this.getProfile(id) : null;
+  }
+
+  searchUsers(query: string, excludeUserId?: string): UserProfile[] {
+    const q = query.trim().toLowerCase();
+    const results: UserProfile[] = [];
+    for (const { profile } of this.usersById.values()) {
+      if (excludeUserId && profile.id === excludeUserId) continue;
+      if (
+        !q ||
+        profile.name.toLowerCase().includes(q) ||
+        (profile.friendCode?.toLowerCase().includes(q) ?? false)
+      ) {
+        results.push(profile);
+      }
+      if (results.length >= 20) break;
+    }
+    return results;
+  }
+
+  setSelectedTitle(userId: string, titleId: string | null): UserProfile | null {
+    const record = this.usersById.get(userId);
+    if (!record) return null;
+    const nextProfile: UserProfile = { ...record.profile, selectedTitleId: titleId };
+    this.usersById.set(userId, { ...record, profile: nextProfile });
+    return nextProfile;
   }
 
   updateProfile(

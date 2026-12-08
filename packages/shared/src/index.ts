@@ -8,3 +8,4 @@ export * from './room-code.js';
 export * from './profanity.js';
 export * from './lobby.js';
 export * from './protocol.js';
+export * from './meta.js';

@@ -56,7 +56,7 @@ export function RoomWaitingPage({
 
   if (!snapshot) {
     return (
-      <div className="p-6 text-center text-sm text-slate-500">{t('solo.loading')}</div>
+      <div className="p-6 text-center text-sm text-slate-600 dark:text-slate-300">{t('solo.loading')}</div>
     );
   }
 
@@ -92,7 +92,7 @@ export function RoomWaitingPage({
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               {t('lobby.room.codeLabel')}:
             </span>
             <code
@@ -102,7 +102,7 @@ export function RoomWaitingPage({
               {snapshot.code}
             </code>
           </div>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-600 dark:text-slate-300">
             {snapshot.lobbySettings.gameId} | {snapshot.lobbySettings.timerMode} |{' '}
             {snapshot.lobbySettings.ranked ? t('solo.rankedLocked') : snapshot.lobbySettings.hintsAllowed}
           </span>
@@ -147,7 +147,7 @@ export function RoomWaitingPage({
                 room.send('respond_seat_swap', { requestId: incomingSwap.requestId, accept: true });
                 setIncomingSwap(null);
               }}
-              className="rounded-lg bg-emerald-600 px-3 py-1 text-white"
+              className="rounded-lg bg-emerald-700 px-3 py-1 text-white"
             >
               {t('lobby.room.accept')}
             </button>
@@ -205,7 +205,7 @@ export function RoomWaitingPage({
                 {seat.userId ? (
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${seat.ready
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-emerald-700 text-white'
                       : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                   >
@@ -287,7 +287,7 @@ export function RoomWaitingPage({
               onClick={() => room.send('toggle_ready')}
               className={`min-h-[42px] rounded-xl px-5 py-2 text-sm font-bold text-white ${selfSeat.ready
                 ? 'bg-slate-600 hover:bg-slate-500'
-                : 'bg-emerald-600 hover:bg-emerald-500'
+                : 'bg-emerald-700 hover:bg-emerald-500'
                 }`}
             >
               {selfSeat.ready ? t('lobby.room.cancelReady') : t('lobby.room.toggleReady')}
@@ -298,7 +298,7 @@ export function RoomWaitingPage({
             <button
               type="button"
               onClick={() => room.send('spectator_claim_seat')}
-              className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
+              className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
             >
               {t('lobby.room.claimSeat')}
             </button>
@@ -357,7 +357,7 @@ export function RoomWaitingPage({
             />
             <button
               type="submit"
-              className="min-h-[34px] rounded-lg bg-sky-600 px-3 font-semibold text-white"
+              className="min-h-[34px] rounded-lg bg-sky-700 px-3 font-semibold text-white"
             >
               {t('lobby.room.sendChat')}
             </button>

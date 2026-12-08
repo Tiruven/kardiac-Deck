@@ -1,0 +1,40 @@
+{
+  "titles": [
+    { "id": "novice_dealer", "labelKey": "titles.novice_dealer", "achievementId": "first_match" },
+    { "id": "card_shark", "labelKey": "titles.card_shark", "achievementId": "ten_wins" },
+    { "id": "kapot_master", "labelKey": "titles.kapot_master", "achievementId": "kapot_master" },
+    { "id": "sharp_snapper", "labelKey": "titles.sharp_snapper", "achievementId": "sharp_snapper" },
+    { "id": "prezidan", "labelKey": "titles.prezidan", "achievementId": "prezidan_forever" },
+    { "id": "dutch_caller", "labelKey": "titles.dutch_caller", "achievementId": "dutch_victor" },
+    { "id": "poker_pro", "labelKey": "titles.poker_pro", "achievementId": "holdem_shark" },
+    { "id": "mauritian_legend", "labelKey": "titles.mauritian_legend", "achievementId": "mauritian_legend" }
+  ],
+  "achievements": [
+    { "id": "first_match", "titleKey": "achievements.first_match.title", "descriptionKey": "achievements.first_match.desc", "eventType": "match_completed", "gameId": null, "targetCount": 1, "rewardTitleId": "novice_dealer" },
+    { "id": "first_win", "titleKey": "achievements.first_win.title", "descriptionKey": "achievements.first_win.desc", "eventType": "match_won", "gameId": null, "targetCount": 1, "rewardTitleId": null },
+    { "id": "five_matches", "titleKey": "achievements.five_matches.title", "descriptionKey": "achievements.five_matches.desc", "eventType": "match_completed", "gameId": null, "targetCount": 5, "rewardTitleId": null },
+    { "id": "ten_wins", "titleKey": "achievements.ten_wins.title", "descriptionKey": "achievements.ten_wins.desc", "eventType": "match_won", "gameId": null, "targetCount": 10, "rewardTitleId": "card_shark" },
+    { "id": "twenty_five_matches", "titleKey": "achievements.twenty_five_matches.title", "descriptionKey": "achievements.twenty_five_matches.desc", "eventType": "match_completed", "gameId": null, "targetCount": 25, "rewardTitleId": null },
+    { "id": "hot_streak", "titleKey": "achievements.hot_streak.title", "descriptionKey": "achievements.hot_streak.desc", "eventType": "win_streak_3", "gameId": null, "targetCount": 1, "rewardTitleId": null },
+    { "id": "blackjack_natural", "titleKey": "achievements.blackjack_natural.title", "descriptionKey": "achievements.blackjack_natural.desc", "eventType": "blackjack", "gameId": "blackjack", "targetCount": 1, "rewardTitleId": null },
+    { "id": "blackjack_veteran", "titleKey": "achievements.blackjack_veteran.title", "descriptionKey": "achievements.blackjack_veteran.desc", "eventType": "match_won", "gameId": "blackjack", "targetCount": 5, "rewardTitleId": null },
+    { "id": "go_fish_collector", "titleKey": "achievements.go_fish_collector.title", "descriptionKey": "achievements.go_fish_collector.desc", "eventType": "book_completed", "gameId": "go-fish", "targetCount": 5, "rewardTitleId": null },
+    { "id": "solitaire_solver", "titleKey": "achievements.solitaire_solver.title", "descriptionKey": "achievements.solitaire_solver.desc", "eventType": "match_won", "gameId": "solitaire", "targetCount": 1, "rewardTitleId": null },
+    { "id": "holdem_pot", "titleKey": "achievements.holdem_pot.title", "descriptionKey": "achievements.holdem_pot.desc", "eventType": "pot_won", "gameId": "texas-holdem", "targetCount": 1, "rewardTitleId": null },
+    { "id": "holdem_shark", "titleKey": "achievements.holdem_shark.title", "descriptionKey": "achievements.holdem_shark.desc", "eventType": "match_won", "gameId": "texas-holdem", "targetCount": 5, "rewardTitleId": "poker_pro" },
+    { "id": "bluff_buster", "titleKey": "achievements.bluff_buster.title", "descriptionKey": "achievements.bluff_buster.desc", "eventType": "cheat_caught", "gameId": "cheat", "targetCount": 1, "rewardTitleId": null },
+    { "id": "cheat_champion", "titleKey": "achievements.cheat_champion.title", "descriptionKey": "achievements.cheat_champion.desc", "eventType": "match_won", "gameId": "cheat", "targetCount": 3, "rewardTitleId": null },
+    { "id": "sharp_snapper", "titleKey": "achievements.sharp_snapper.title", "descriptionKey": "achievements.sharp_snapper.desc", "eventType": "snap_success", "gameId": "dutch", "targetCount": 3, "rewardTitleId": "sharp_snapper" },
+    { "id": "dutch_victor", "titleKey": "achievements.dutch_victor.title", "descriptionKey": "achievements.dutch_victor.desc", "eventType": "dutch_called", "gameId": "dutch", "targetCount": 1, "rewardTitleId": "dutch_caller" },
+    { "id": "dutch_master", "titleKey": "achievements.dutch_master.title", "descriptionKey": "achievements.dutch_master.desc", "eventType": "match_won", "gameId": "dutch", "targetCount": 5, "rewardTitleId": null },
+    { "id": "prezidan_forever", "titleKey": "achievements.prezidan_forever.title", "descriptionKey": "achievements.prezidan_forever.desc", "eventType": "title_claimed", "gameId": "prezidan", "targetCount": 3, "rewardTitleId": "prezidan" },
+    { "id": "prezidan_winner", "titleKey": "achievements.prezidan_winner.title", "descriptionKey": "achievements.prezidan_winner.desc", "eventType": "match_won", "gameId": "prezidan", "targetCount": 5, "rewardTitleId": null },
+    { "id": "satat_trick_taker", "titleKey": "achievements.satat_trick_taker.title", "descriptionKey": "achievements.satat_trick_taker.desc", "eventType": "trick_won", "gameId": "satat", "targetCount": 10, "rewardTitleId": null },
+    { "id": "kapot_master", "titleKey": "achievements.kapot_master.title", "descriptionKey": "achievements.kapot_master.desc", "eventType": "kapot", "gameId": "satat", "targetCount": 1, "rewardTitleId": "kapot_master" },
+    { "id": "satat_signaler", "titleKey": "achievements.satat_signaler.title", "descriptionKey": "achievements.satat_signaler.desc", "eventType": "signal_sent", "gameId": "satat", "targetCount": 5, "rewardTitleId": null },
+    { "id": "trump_caller", "titleKey": "achievements.trump_caller.title", "descriptionKey": "achievements.trump_caller.desc", "eventType": "trump_called", "gameId": "satat", "targetCount": 3, "rewardTitleId": null },
+    { "id": "romi_winner", "titleKey": "achievements.romi_winner.title", "descriptionKey": "achievements.romi_winner.desc", "eventType": "match_won", "gameId": "romi", "targetCount": 1, "rewardTitleId": null },
+    { "id": "famme_p_survivor", "titleKey": "achievements.famme_p_survivor.title", "descriptionKey": "achievements.famme_p_survivor.desc", "eventType": "match_won", "gameId": "famme-p", "targetCount": 1, "rewardTitleId": null },
+    { "id": "mauritian_legend", "titleKey": "achievements.mauritian_legend.title", "descriptionKey": "achievements.mauritian_legend.desc", "eventType": "match_won", "gameId": null, "targetCount": 25, "rewardTitleId": "mauritian_legend" }
+  ]
+}

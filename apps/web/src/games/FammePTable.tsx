@@ -179,7 +179,7 @@ export function FammePTable({ config, seatCount, botDifficulty, isRanked }: Famm
           <button
             type="button"
             onClick={() => dispatch({ type: 'discard_all_pairs', player: HUMAN_ID })}
-            className="min-h-[40px] rounded-xl bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+            className="min-h-[40px] rounded-xl bg-emerald-700 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
           >
             {t('games.fammeP.discardAllPairs')}
           </button>
@@ -195,7 +195,7 @@ export function FammePTable({ config, seatCount, botDifficulty, isRanked }: Famm
                 cardIds: [selectedIds[0]!, selectedIds[1]!],
               })
             }
-            className="min-h-[40px] rounded-xl bg-sky-600 px-4 py-1.5 text-xs font-bold text-white disabled:opacity-50"
+            className="min-h-[40px] rounded-xl bg-sky-700 px-4 py-1.5 text-xs font-bold text-white disabled:opacity-50"
           >
             {t('games.fammeP.discardPair')}
           </button>
@@ -204,7 +204,7 @@ export function FammePTable({ config, seatCount, botDifficulty, isRanked }: Famm
           <button
             type="button"
             onClick={() => dispatch({ type: 'next_round', player: HUMAN_ID })}
-            className="min-h-[40px] rounded-xl bg-emerald-600 px-5 py-1.5 text-xs font-bold text-white"
+            className="min-h-[40px] rounded-xl bg-emerald-700 px-5 py-1.5 text-xs font-bold text-white"
           >
             {t('sandbox.newMatch')}
           </button>

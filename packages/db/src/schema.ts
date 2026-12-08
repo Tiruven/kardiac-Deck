@@ -14,6 +14,8 @@ export const users = pgTable('users', {
   name: text('name').notNull(),
   avatar: text('avatar').notNull().default('spade'),
   language: text('language').notNull().default('en'),
+  friendCode: varchar('friend_code', { length: 8 }),
+  selectedTitleId: text('selected_title_id'),
   isGuest: boolean('is_guest').notNull().default(true),
   email: text('email').unique(),
   passwordHash: text('password_hash'),
@@ -46,6 +48,7 @@ export const matches = pgTable('matches', {
   gameId: text('game_id').notNull(),
   config: jsonb('config').$type<Record<string, unknown>>().notNull().default({}),
   seed: text('seed').notNull(),
+  unrankedDueToHint: boolean('unranked_due_to_hint').notNull().default(false),
   startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
   endedAt: timestamp('ended_at', { withTimezone: true }),
 });
@@ -97,6 +100,60 @@ export const reports = pgTable('reports', {
     .notNull()
     .references(() => users.id),
   reason: text('reason').notNull(),
+  status: text('status').notNull().default('open'),
   roomId: uuid('room_id').references(() => rooms.id),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const friendships = pgTable('friendships', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  friendId: uuid('friend_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  status: text('status').notNull().default('pending'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const achievements = pgTable('achievements', {
+  id: text('id').primaryKey(),
+  titleKey: text('title_key').notNull(),
+  descriptionKey: text('description_key').notNull(),
+  eventType: text('event_type').notNull(),
+  gameId: text('game_id'),
+  targetCount: integer('target_count').notNull().default(1),
+  rewardTitleId: text('reward_title_id'),
+  conditions: jsonb('conditions').$type<Record<string, unknown>>().notNull().default({}),
+});
+
+export const userAchievements = pgTable('user_achievements', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  achievementId: text('achievement_id')
+    .notNull()
+    .references(() => achievements.id, { onDelete: 'cascade' }),
+  progress: integer('progress').notNull().default(0),
+  unlockedAt: timestamp('unlocked_at', { withTimezone: true }),
+});
+
+export const titles = pgTable('titles', {
+  id: text('id').primaryKey(),
+  labelKey: text('label_key').notNull(),
+  achievementId: text('achievement_id').references(() => achievements.id),
+});
+
+export const userTitles = pgTable('user_titles', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  titleId: text('title_id')
+    .notNull()
+    .references(() => titles.id, { onDelete: 'cascade' }),
+  unlockedAt: timestamp('unlocked_at', { withTimezone: true }).notNull().defaultNow(),
 });

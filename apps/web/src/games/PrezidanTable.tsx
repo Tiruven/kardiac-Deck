@@ -173,7 +173,7 @@ export function PrezidanTable({
             onClick={() =>
               dispatch({ type: 'play_set', player: HUMAN_ID, cardIds: selectedIds })
             }
-            className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+            className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
           >
             {t('games.prezidan.playSelected', { count: selectedIds.length })}
           </button>
@@ -202,7 +202,7 @@ export function PrezidanTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'next_round', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
+            className="min-h-[42px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
           >
             {t('sandbox.nextRound')}
           </button>

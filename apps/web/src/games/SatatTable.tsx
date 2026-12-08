@@ -221,7 +221,7 @@ export function SatatTable({
       <section className="flex flex-col gap-4 rounded-3xl border border-emerald-700/60 bg-gradient-to-b from-emerald-800 via-emerald-900 to-emerald-950 p-4 text-white shadow-inner">
         <div className="flex justify-center">
           <div className="rounded-2xl border border-white/20 bg-black/25 px-4 py-1.5 text-xs font-bold">
-            {t('games.satat.partnerLabel')} ({t('games.satat.teamA')}): {view.data.handCounts['bot-2']} cards
+            {t('games.satat.partnerLabel')} ({t('games.satat.teamA')}): {view.data.handCounts['bot-2']}
           </div>
         </div>
 
@@ -282,7 +282,7 @@ export function SatatTable({
               key={suit}
               type="button"
               onClick={() => dispatch({ type: 'call_trump', player: HUMAN_ID, suit })}
-              className="min-h-[40px] rounded-xl bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-500"
+              className="min-h-[40px] rounded-xl bg-sky-700 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-500"
             >
               {t(`cards.suits.${suit}`)}
             </button>
@@ -313,7 +313,7 @@ export function SatatTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'kapot_stop', player: HUMAN_ID })}
-            className="min-h-[38px] rounded-xl bg-emerald-600 px-4 py-1.5 text-white"
+            className="min-h-[38px] rounded-xl bg-emerald-700 px-4 py-1.5 text-white"
           >
             {t('games.satat.kapotStop')}
           </button>
@@ -347,7 +347,7 @@ export function SatatTable({
                 cardIds: selectedExchangeIds,
               })
             }
-            className="min-h-[38px] rounded-xl bg-sky-600 px-4 py-1.5 text-white disabled:opacity-50"
+            className="min-h-[38px] rounded-xl bg-sky-700 px-4 py-1.5 text-white disabled:opacity-50"
           >
             {t('games.dutch.confirmPeek')}
           </button>
@@ -359,7 +359,7 @@ export function SatatTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'next_round', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+            className="min-h-[42px] rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
           >
             {t('sandbox.newMatch')}
           </button>
@@ -382,7 +382,7 @@ export function SatatTable({
             </button>
           ))}
           {cooldownLeft > 0 ? (
-            <span className="text-slate-500">{t('games.satat.signalCooldown', { sec: cooldownLeft })}</span>
+            <span className="text-slate-600 dark:text-slate-300">{t('games.satat.signalCooldown', { sec: cooldownLeft })}</span>
           ) : null}
         </div>
       ) : null}

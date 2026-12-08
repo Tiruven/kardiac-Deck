@@ -218,7 +218,7 @@ export function LobbyPage() {
             </div>
             <button
               type="submit"
-              className="min-h-[42px] rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
+              className="min-h-[42px] rounded-xl bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
             >
               {t('lobby.joinButton')}
             </button>
@@ -246,7 +246,7 @@ export function LobbyPage() {
           </div>
 
           {rooms.length === 0 ? (
-            <p className="py-6 text-center text-xs text-slate-500">{t('lobby.noRooms')}</p>
+            <p className="py-6 text-center text-xs text-slate-600 dark:text-slate-300">{t('lobby.noRooms')}</p>
           ) : (
             <div className="flex flex-col gap-2">
               {rooms.map((r) => (
@@ -266,7 +266,7 @@ export function LobbyPage() {
                         </span>
                       ) : null}
                     </div>
-                    <span className="text-slate-500">
+                    <span className="text-slate-600 dark:text-slate-300">
                       {r.hostName} |{' '}
                       {t('lobby.seatsCount', { seated: r.seatedCount, max: r.maxPlayers })} |{' '}
                       {t('lobby.spectatorsCount', { count: r.spectatorCount })}
@@ -277,7 +277,7 @@ export function LobbyPage() {
                     <button
                       type="button"
                       onClick={() => void joinRoomById(r.roomId, false)}
-                      className="min-h-[36px] rounded-xl bg-sky-600 px-3 py-1 text-xs font-bold text-white hover:bg-sky-500"
+                      className="min-h-[36px] rounded-xl bg-sky-700 px-3 py-1 text-xs font-bold text-white hover:bg-sky-500"
                     >
                       {t('lobby.joinButton')}
                     </button>
@@ -317,7 +317,7 @@ export function LobbyPage() {
 
           {selectedGameModule && !lobbySettings.ranked ? (
             <div className="border-t border-slate-200 pt-3 dark:border-slate-800">
-              <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+              <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                 {t('settingsForm.title')}
               </h3>
               <SettingsForm
@@ -337,7 +337,7 @@ export function LobbyPage() {
           <button
             type="button"
             onClick={() => void handleCreateRoom()}
-            className="min-h-[44px] rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-500"
+            className="min-h-[44px] rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-500"
           >
             {t('lobby.createRoomButton')}
           </button>

@@ -164,7 +164,7 @@ export function CheatTable({
             onClick={() =>
               dispatch({ type: 'play_claim', player: HUMAN_ID, cardIds: selectedIds })
             }
-            className="min-h-[42px] rounded-xl bg-sky-600 px-5 py-2 text-xs font-bold text-white hover:bg-sky-500 disabled:opacity-50"
+            className="min-h-[42px] rounded-xl bg-sky-700 px-5 py-2 text-xs font-bold text-white hover:bg-sky-500 disabled:opacity-50"
           >
             {t('games.cheat.playSelected', { count: selectedIds.length })}
           </button>
@@ -183,7 +183,7 @@ export function CheatTable({
           <button
             type="button"
             onClick={() => dispatch({ type: 'pass_challenge', player: HUMAN_ID })}
-            className="min-h-[42px] rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+            className="min-h-[42px] rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500"
           >
             {t('games.cheat.passChallenge')}
           </button>

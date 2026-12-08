@@ -308,7 +308,7 @@ export function SoloHubPage() {
                     <button
                       type="button"
                       onClick={() => openGameSetup(game)}
-                      className="min-h-[44px] flex-1 rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
+                      className="min-h-[44px] flex-1 rounded-xl bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-500"
                     >
                       {t('solo.playButton')}
                     </button>
@@ -511,7 +511,7 @@ export function SoloHubPage() {
                 <button
                   type="button"
                   onClick={() => launchMatch(false)}
-                  className="min-h-[44px] flex-1 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-sky-500"
+                  className="min-h-[44px] flex-1 rounded-xl bg-sky-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-sky-500"
                 >
                   {t('solo.startMatch')}
                 </button>

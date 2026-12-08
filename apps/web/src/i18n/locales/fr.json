@@ -1,1 +1,1335 @@
-{}
+{
+  "app": {
+    "title": "Kardiac Deck",
+    "subtitle": "Solo Hors Ligne & Multijoueur",
+    "nav": {
+      "solo": "Jeux Solo",
+      "lobby": "Salon Multijoueur",
+      "social": "Amis & Classements",
+      "profile": "Profil",
+      "sandbox": "Bac a Sable"
+    },
+    "a11y": {
+      "skipToContent": "Aller au contenu principal"
+    },
+    "pwa": {
+      "offlineReady": "Application prete pour le solo hors ligne",
+      "updateAvailable": "Nouvelle mise a jour disponible",
+      "reload": "Recharger"
+    },
+    "theme": {
+      "label": "Theme",
+      "dark": "Sombre",
+      "light": "Clair"
+    },
+    "language": {
+      "label": "Langue",
+      "en": "English",
+      "fr": "Français",
+      "mfe": "Kreol Morisien"
+    },
+    "mobile": {
+      "openSettings": "Settings & Lab",
+      "closeSettings": "Close"
+    }
+  },
+  "cards": {
+    "suits": {
+      "spades": "Pique",
+      "hearts": "Coeur",
+      "diamonds": "Carreau",
+      "clubs": "Trefle"
+    },
+    "joker": "Joker",
+    "redJoker": "Red Joker",
+    "blackJoker": "Black Joker",
+    "hidden": "Face-down card",
+    "back": "Card back",
+    "ariaCard": "{{rank}} of {{suit}}",
+    "score": "Score"
+  },
+  "visuals": {
+    "title": "Visuels & Accessibilite",
+    "animationSpeed": {
+      "label": "Animation speed",
+      "normal": "Normal",
+      "fast": "Fast",
+      "skip": "Skip"
+    },
+    "fourColorDeck": "Four-colour deck",
+    "largeCards": "Large cards",
+    "colorblindSuits": "Colourblind-safe suits",
+    "reducedMotion": "Reduced motion",
+    "sound": "Effets sonores",
+    "volume": "Volume",
+    "haptics": "Vibrations haptiques",
+    "analyticsOptOut": "Desactiver les statistiques anonymes",
+    "handLayout": {
+      "label": "Hand layout",
+      "fan": "Fan",
+      "row": "Row",
+      "grid": "Grid"
+    }
+  },
+  "animationLab": {
+    "title": "Animation Lab",
+    "deal": "Deal",
+    "flip": "Flip",
+    "slide": "Slide",
+    "snap": "Snap",
+    "winGlow": "Win Glow",
+    "sampleCard": "Sample Ace of Spades"
+  },
+  "settingsForm": {
+    "title": "Game Rules (Schema-Driven)",
+    "presetsLabel": "Presets",
+    "validationError": "Invalid settings: {{message}}",
+    "invalidNumber": "Enter a valid number"
+  },
+  "solo": {
+    "pickerTitle": "Choisir un Jeu Solo",
+    "pickerSubtitle": "Jouez hors ligne contre des bots ou lancez un tutoriel.",
+    "playButton": "Configurer & Jouer",
+    "backToPicker": "Tous les Jeux",
+    "howToPlay": "Comment Jouer",
+    "startMatch": "Demarrer la Partie",
+    "startPractice": "Mode Pratique (Explique)",
+    "rankedLabel": "Ranked Mode",
+    "rankedDesc": "Locks hints off for leaderboard eligibility.",
+    "rankedLocked": "Ranked (Hints Off)",
+    "botDifficultyLabel": "Bot Difficulty",
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "seatCountLabel": "Total Players",
+    "stats": {
+      "title": "Solo Stats",
+      "games": "Games",
+      "wins": "Wins",
+      "streak": "Streak",
+      "bestScore": "Best Score"
+    },
+    "firstTime": {
+      "title": "Welcome to {{game}}",
+      "body": "Learn the rules in a quick interactive walkthrough on the real engine, or jump straight into a match.",
+      "howTo": "Interactive How to Play",
+      "practice": "Practice Match",
+      "playNow": "Play Now"
+    },
+    "practice": {
+      "title": "Practice Advisor (Pause & Explain)",
+      "continue": "Got it",
+      "disable": "Turn off popups"
+    },
+    "tutorial": {
+      "title": "How to Play: {{game}}",
+      "stepCounter": "Step {{current}} of {{total}}",
+      "applyStep": "Do This Move",
+      "complete": "Tutorial complete! You are ready to play.",
+      "skip": "Skip",
+      "finish": "Start Playing"
+    },
+    "loading": "Chargement de la table..."
+  },
+  "sandbox": {
+    "playersLabel": "Players",
+    "seedLabel": "Match seed",
+    "roundLabel": "Round {{round}}",
+    "roundSeedLabel": "Round seed: {{seed}}",
+    "drawPile": "Draw Pile",
+    "discardPile": "Discard Pile",
+    "emptyPile": "Empty",
+    "you": "You",
+    "bot": "Bot {{num}}",
+    "turnBadge": "Turn",
+    "winnerBadge": "Winner",
+    "newMatch": "New Match",
+    "replayMatch": "Replay Seed",
+    "nextRound": "Next Round",
+    "matchOver": "Match Over! Winner: {{winners}}",
+    "roundWinner": "Round winner: {{winners}}",
+    "roundTie": "Round ended in a tie (no points)",
+    "replayVerified": "Replay check passed: identical state and events from seed.",
+    "hintLabel": "Hint",
+    "hintLevel": {
+      "off": "Off",
+      "basic": "Basic",
+      "full": "Full"
+    },
+    "eventLog": "Event Log",
+    "noEvents": "Play a card to emit engine events."
+  },
+  "games": {
+    "highCard": {
+      "title": "High Card (Demo)",
+      "presets": {
+        "standard": "Standard",
+        "quick": "Quick",
+        "marathon": "Marathon"
+      },
+      "settings": {
+        "decks": {
+          "label": "Decks",
+          "description": "Number of 52-card decks (1 to 8)."
+        },
+        "includeJokers": {
+          "label": "Include Jokers",
+          "description": "Add 2 jokers per deck as the highest cards."
+        },
+        "aceHigh": {
+          "label": "Ace High",
+          "description": "Aces beat Kings when enabled; otherwise Aces count as 1."
+        },
+        "handSize": {
+          "label": "Hand Size",
+          "description": "Cards dealt to each player each round (1 to 5)."
+        },
+        "targetScore": {
+          "label": "Target Score",
+          "description": "Points needed to win the match (1 to 15)."
+        },
+        "tieBreaker": {
+          "label": "Tie Breaker",
+          "description": "How equal-rank cards are resolved.",
+          "options": {
+            "suit_order": "Suit order (S > H > D > C)",
+            "split": "Split (all tied win 1 point)",
+            "no_points": "No points awarded"
+          }
+        }
+      },
+      "hints": {
+        "playHighestBasic": "Play your highest card ({{rank}}).",
+        "playHighestFull": "Play {{rank}} (strength {{value}}) to maximize your chance of winning the round.",
+        "nextRound": "Advance to the next round."
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "tagline": "Beat the dealer to 21 with configurable casino rules and basic strategy hints.",
+      "dealerLabel": "Dealer",
+      "totalLabel": "Total: {{total}}",
+      "chipsLabel": "Chips: ${{chips}}",
+      "betLabel": "Bet: ${{bet}}",
+      "shoeLabel": "Shoe: {{count}}",
+      "placeBetPrompt": "Choose your bet to deal the round",
+      "insurancePrompt": "Dealer shows an Ace. Take insurance?",
+      "actions": {
+        "bet": "Bet ${{amount}}",
+        "takeInsurance": "Insurance",
+        "declineInsurance": "No Insurance",
+        "hit": "Hit",
+        "stand": "Stand",
+        "double": "Double",
+        "split": "Split",
+        "surrender": "Surrender",
+        "nextRound": "Next Round",
+        "newMatch": "New Match"
+      },
+      "outcomes": {
+        "win": "Win",
+        "loss": "Loss",
+        "push": "Push",
+        "blackjack": "Blackjack!",
+        "surrender": "Surrendered"
+      },
+      "presets": {
+        "casino_standard": "Casino 6-Deck (S17)",
+        "vegas_h17": "Vegas (H17 + Surrender)",
+        "single_deck": "Single Deck"
+      },
+      "settings": {
+        "decks": {
+          "label": "Decks in Shoe",
+          "description": "Number of decks shuffled into the shoe.",
+          "options": {
+            "1": "1 Deck",
+            "2": "2 Decks",
+            "4": "4 Decks",
+            "6": "6 Decks",
+            "8": "8 Decks"
+          }
+        },
+        "dealerSoft17": {
+          "label": "Dealer Soft 17",
+          "description": "Whether the dealer stands or hits on soft 17.",
+          "options": {
+            "stand": "Stand on all 17s (S17)",
+            "hit": "Hit on Soft 17 (H17)"
+          }
+        },
+        "allowDoubleDown": {
+          "label": "Allow Double Down",
+          "description": "Double bet on initial 2 cards and take one card."
+        },
+        "allowDoubleAfterSplit": {
+          "label": "Double After Split",
+          "description": "Allow doubling on split hands."
+        },
+        "allowSplit": {
+          "label": "Allow Split",
+          "description": "Split equal-value pairs into separate hands."
+        },
+        "maxSplits": {
+          "label": "Max Splits",
+          "description": "Maximum number of splits per round (0 to 3)."
+        },
+        "allowInsurance": {
+          "label": "Allow Insurance",
+          "description": "Offer insurance side bet when dealer shows an Ace."
+        },
+        "allowSurrender": {
+          "label": "Allow Late Surrender",
+          "description": "Forfeit half bet on initial 2 cards."
+        },
+        "blackjackPayout": {
+          "label": "Blackjack Payout",
+          "description": "Natural 21 payout ratio.",
+          "options": {
+            "3_2": "3:2 (Standard)",
+            "6_5": "6:5"
+          }
+        },
+        "startingChips": {
+          "label": "Starting Chips",
+          "description": "Initial chip stack per player."
+        },
+        "minBet": {
+          "label": "Minimum Bet",
+          "description": "Smallest allowed wager."
+        },
+        "maxBet": {
+          "label": "Maximum Bet",
+          "description": "Largest allowed wager."
+        },
+        "targetRounds": {
+          "label": "Rounds per Match",
+          "description": "Number of rounds before match ends."
+        },
+        "cutCardRatio": {
+          "label": "Cut Card Penetration",
+          "description": "Fraction of shoe dealt before reshuffling."
+        }
+      },
+      "hints": {
+        "betBasic": "Place ${{amount}} to start.",
+        "betFull": "Start with the table minimum (${{amount}}) to manage variance.",
+        "declineInsurance": "Decline insurance: it has a negative expected value in basic strategy.",
+        "nextRound": "Deal the next round.",
+        "standDefault": "Stand on your current total.",
+        "hitBasic": "Hit on {{total}} vs {{dealer}}.",
+        "hitFull": "Basic strategy says Hit on {{total}} against dealer {{dealer}}.",
+        "standBasic": "Stand on {{total}} vs {{dealer}}.",
+        "standFull": "Basic strategy says Stand on {{total}} against dealer {{dealer}}.",
+        "doubleBasic": "Double on {{total}} vs {{dealer}}.",
+        "doubleFull": "Basic strategy says Double on {{total}} against dealer {{dealer}}.",
+        "splitBasic": "Split your pair vs {{dealer}}.",
+        "splitFull": "Basic strategy says Split this pair against dealer {{dealer}}.",
+        "surrenderBasic": "Surrender {{total}} vs {{dealer}}.",
+        "surrenderFull": "Basic strategy says Surrender {{total}} against dealer {{dealer}}."
+      }
+    },
+    "goFish": {
+      "title": "Go Fish",
+      "tagline": "Ask opponents for ranks, collect books of four, and watch the public turn log.",
+      "pondLabel": "Pond",
+      "booksLabel": "Books: {{count}}",
+      "askPrompt": "Select a card from your hand, then tap or drop onto an opponent to ask.",
+      "selectedRank": "Asking for rank {{rank}}: tap an opponent below",
+      "fishButton": "Go Fish",
+      "historyTitle": "Recent Turns",
+      "turnSummaryGot": "{{asker}} asked {{target}} for {{rank}}s and got {{count}}.",
+      "turnSummaryFish": "{{asker}} asked {{target}} for {{rank}}s and went fishing.",
+      "presets": {
+        "classic": "Classic",
+        "quick": "Quick (4 Books)",
+        "draw_bonus": "Draw Bonus"
+      },
+      "settings": {
+        "dealSizeMode": {
+          "label": "Deal Size",
+          "description": "Auto deals 7 cards for 2-3 players and 5 for 4+.",
+          "options": {
+            "5": "Always 5",
+            "7": "Always 7",
+            "auto": "Auto (7 / 5)"
+          }
+        },
+        "extraTurnOnCatch": {
+          "label": "Extra Turn on Catch",
+          "description": "Keep your turn when an opponent hands over cards."
+        },
+        "extraTurnOnFishMatch": {
+          "label": "Extra Turn on Fish Match",
+          "description": "Keep your turn if you draw the rank you asked for."
+        },
+        "drawOnSuccessfulAsk": {
+          "label": "Draw on Successful Ask",
+          "description": "Also draw 1 card from the pond after a successful ask."
+        },
+        "targetBooks": {
+          "label": "Target Books",
+          "description": "0 plays until all 13 books are formed; 1-13 ends early."
+        }
+      },
+      "hints": {
+        "fish": "Draw a card from the pond.",
+        "askKnown": "Ask {{target}} for {{rank}}s (they asked for {{rank}} earlier!).",
+        "askBestBasic": "Ask {{target}} for {{rank}}s.",
+        "askBestFull": "Ask {{target}} for {{rank}}s to build toward a book of four."
+      }
+    },
+    "solitaire": {
+      "title": "Solitaire (Klondike)",
+      "tagline": "Build all four suit foundations from Ace to King with undo and auto-complete.",
+      "stockLabel": "Stock",
+      "wasteLabel": "Waste",
+      "foundationsLabel": "Foundations",
+      "tableauLabel": "Column {{col}}",
+      "movesLabel": "Moves: {{moves}}",
+      "scoreLabel": "Score: {{score}}",
+      "redealsLabel": "Redeals: {{used}}",
+      "actions": {
+        "draw": "Draw",
+        "redeal": "Redeal",
+        "undo": "Undo",
+        "autoComplete": "Auto-Complete",
+        "resign": "End Game",
+        "newMatch": "New Deal"
+      },
+      "wonMessage": "You won Solitaire in {{moves}} moves (Score: {{score}})!",
+      "lostMessage": "Game ended (Score: {{score}}).",
+      "presets": {
+        "klondike_draw1": "Draw 1 (Standard)",
+        "klondike_draw3": "Draw 3 (Standard)",
+        "vegas_draw3": "Vegas Draw 3"
+      },
+      "settings": {
+        "drawCount": {
+          "label": "Draw Count",
+          "description": "Cards turned from Stock to Waste per click.",
+          "options": {
+            "1": "Draw 1",
+            "3": "Draw 3"
+          }
+        },
+        "maxRedeals": {
+          "label": "Max Redeals",
+          "description": "-1 allows unlimited passes through the stock."
+        },
+        "scoringMode": {
+          "label": "Scoring Mode",
+          "description": "Standard points or Vegas (-$52 buy-in, +$5 per foundation card).",
+          "options": {
+            "standard": "Standard",
+            "vegas": "Vegas"
+          }
+        },
+        "allowUndo": {
+          "label": "Allow Undo",
+          "description": "Permit undoing previous moves."
+        },
+        "allowAutoComplete": {
+          "label": "Allow Auto-Complete",
+          "description": "Finish automatically once all tableau cards are face up."
+        }
+      },
+      "hints": {
+        "autoComplete": "All cards are revealed. Click Auto-Complete to finish!",
+        "toFoundation": "Move the highlighted card up to its Foundation pile.",
+        "revealTableau": "Move the highlighted stack to uncover a face-down card.",
+        "moveTableau": "Move the highlighted stack onto another column.",
+        "wasteToTableau": "Play the top Waste card onto the Tableau.",
+        "draw": "Draw from the Stock pile.",
+        "redeal": "Recycle the Waste pile back into the Stock.",
+        "noMoves": "No constructive moves left. Try Undo or New Deal."
+      }
+    },
+    "texasHoldem": {
+      "title": "Texas Hold'em",
+      "tagline": "No-limit Hold'em with blinds, side pots, hand rankings cheat sheet, outs, and equity hints.",
+      "potLabel": "Pot: ${{pot}}",
+      "bestHandLabel": "Your Best Hand: {{hand}}",
+      "handRankingsToggle": "Hand Rankings",
+      "handRankingsTitle": "Poker Hand Rankings (High to Low)",
+      "rankings": {
+        "royal_flush": "Royal Flush (A-K-Q-J-10 suited)",
+        "straight_flush": "Straight Flush (5 consecutive suited)",
+        "four_of_a_kind": "Four of a Kind",
+        "full_house": "Full House (3 + 2)",
+        "flush": "Flush (5 same suit)",
+        "straight": "Straight (5 consecutive)",
+        "three_of_a_kind": "Three of a Kind",
+        "two_pair": "Two Pair",
+        "one_pair": "One Pair",
+        "high_card": "High Card"
+      },
+      "actions": {
+        "fold": "Fold",
+        "check": "Check",
+        "call": "Call",
+        "raise": "Raise to ${{amount}}",
+        "next_hand": "Next Hand"
+      },
+      "presets": {
+        "cash_standard": "Cash Standard (10/20)",
+        "turbo": "Turbo (25/50)",
+        "deep_stack": "Deep Stack (5000)"
+      },
+      "settings": {
+        "startingChips": {
+          "label": "Starting Chips"
+        },
+        "smallBlind": {
+          "label": "Small Blind"
+        },
+        "bigBlind": {
+          "label": "Big Blind"
+        },
+        "targetHands": {
+          "label": "Hands per Match"
+        }
+      },
+      "hints": {
+        "nextHand": "Deal the next hand.",
+        "adviceBasic": "Best hand: {{hand}}. Outs: {{outs}}.",
+        "adviceFull": "Best hand: {{hand}} | Win%: {{equity}}% | Outs: {{outs}} | Pot odds: {{potOdds}}%."
+      }
+    },
+    "cheat": {
+      "title": "Cheat (BS)",
+      "tagline": "Bluff or play truthfully on the required rank, and call out suspicious claims.",
+      "requiredRank": "Required Rank: {{rank}}",
+      "pileCount": "Pile: {{count}} cards",
+      "lastClaim": "{{player}} claimed {{count}}x {{rank}}",
+      "playSelected": "Play Claim ({{count}})",
+      "callCheat": "Call Cheat!",
+      "passChallenge": "Accept",
+      "winner": "{{player}} emptied their hand and won!",
+      "presets": {
+        "classic": "Classic",
+        "jokers_wild": "Jokers Wild",
+        "strict_prev_only": "Previous Player Calls Only"
+      },
+      "settings": {
+        "deckCountMode": {
+          "label": "Decks",
+          "description": "Auto uses 1 deck for 3-5 players and 2 decks for 6-10.",
+          "options": {
+            "1": "1 Deck",
+            "2": "2 Decks",
+            "auto": "Auto"
+          }
+        },
+        "includeJokers": {
+          "label": "Include Jokers",
+          "description": "Jokers act as wildcards."
+        },
+        "callOnlyPreviousPlayer": {
+          "label": "Call Only Previous Player",
+          "description": "Only the next clockwise player may challenge."
+        },
+        "penaltyMode": {
+          "label": "Penalty Size",
+          "description": "Whole pile or fixed number of cards.",
+          "options": {
+            "whole_pile": "Whole Pile",
+            "fixed_cards": "Fixed Card Count"
+          }
+        },
+        "fixedPenaltySize": {
+          "label": "Fixed Penalty Cards",
+          "description": "Cards taken when Penalty Size is Fixed."
+        }
+      },
+      "hints": {
+        "callImpossible": "Call Cheat! Claimed {{claimed}}x {{rank}} but only {{unseen}} unseen.",
+        "passChallenge": "Accept claim ({{unseen}}x {{rank}} unseen).",
+        "playTruthful": "Play {{count}} matching {{rank}}(s) truthfully ({{unseen}} unseen).",
+        "playBluff": "No {{rank}} in hand ({{unseen}} unseen). Bluff {{count}} card(s)."
+      }
+    },
+    "dutch": {
+      "title": "Dutch",
+      "tagline": "2x2 hidden grid memory game with Queen peek, Jack blind swap, snapping, and Call Dutch.",
+      "initialPeekPrompt": "Tap 2 cards to peek at them once, or confirm default peek [1, 2].",
+      "confirmPeek": "Peek Cards 1 & 2",
+      "drawStock": "Draw Stock",
+      "drawDiscard": "Take Discard",
+      "discardDrawn": "Discard Drawn",
+      "swapPrompt": "Tap one of your 4 grid cards to swap with your drawn card.",
+      "skipPower": "Skip Power",
+      "usePower": "Use Power",
+      "snapButton": "SNAP!",
+      "closeSnap": "Continue",
+      "callDutch": "Call Dutch!",
+      "dutchCalledBadge": "Dutch Called by {{player}}",
+      "presets": {
+        "mauritian": "Mauritian (Default)",
+        "classic": "Classic (Red King 0)"
+      },
+      "settings": {
+        "deckCountMode": {
+          "label": "Decks",
+          "options": {
+            "1": "1 Deck",
+            "2": "2 Decks",
+            "auto": "Auto (1 or 2)"
+          }
+        },
+        "includeJokers": {
+          "label": "Include Jokers (0 pts)"
+        },
+        "redKingZero": {
+          "label": "Red King = 0",
+          "description": "Off in Mauritian (10 pts); On in Classic (0 pts)."
+        },
+        "blackKingValue": {
+          "label": "Black King Value"
+        },
+        "jackQueenValue": {
+          "label": "Jack / Queen Value",
+          "options": {
+            "10": "Both 10",
+            "11_12": "J=11, Q=12"
+          }
+        },
+        "queenPowerEnabled": {
+          "label": "Queen Discard Power (Peek)"
+        },
+        "jackPowerEnabled": {
+          "label": "Jack Discard Power (Blind Swap)"
+        },
+        "acePowerEnabled": {
+          "label": "Ace Discard Power (Penalty)"
+        },
+        "snapWindowMs": {
+          "label": "Snap Window (ms)"
+        },
+        "snapOnEveryDiscard": {
+          "label": "Snap on Every Discard [VERIFY]"
+        },
+        "snapEmptyHandEndsRound": {
+          "label": "Empty Hand Snap Ends Round [VERIFY]"
+        },
+        "targetScore": {
+          "label": "Target Score"
+        },
+        "exact100ResetTo50": {
+          "label": "Exact 100 Resets to 50"
+        }
+      },
+      "hints": {
+        "snapNow": "Snap matching card now! (Est. total: {{estimatedTotal}})",
+        "safeDutch": "Safe to call Dutch! Known total: {{estimatedTotal}}.",
+        "discardHigh": "Discard drawn {{points}}-pt card (Est. total: {{estimatedTotal}}).",
+        "swapCard": "Swap drawn {{points}}-pt card into your grid (Est. total: {{estimatedTotal}}).",
+        "useQueenPeek": "Use Queen power to peek at an unknown card.",
+        "useAcePenalty": "Use Ace power to give an opponent a penalty card.",
+        "statusBasic": "Known: {{known}} cards | Est. total: {{estimatedTotal}}.",
+        "statusFull": "Known: {{known}} cards | Est. total: {{estimatedTotal}} (aim <= 7 to call Dutch)."
+      }
+    },
+    "prezidan": {
+      "title": "Prezidan / Trufes",
+      "tagline": "Mauritian climbing card game with Ace-high ranking, bombs, titles, and card exchanges.",
+      "pileLabel": "Trick Pile",
+      "revolutionBadge": "REVOLUTION!",
+      "playSelected": "Play Selected ({{count}})",
+      "pass": "Pass",
+      "exchangeConfirm": "Return Selected Cards",
+      "titles": {
+        "prezidan": "Prezidan",
+        "vis_prezidan": "Vis-Prezidan",
+        "neutral": "Neutral",
+        "vis_trou": "Vis-Trou",
+        "trou": "Trou"
+      },
+      "presets": {
+        "mauritian_default": "Mauritian (Ace High)",
+        "two_high": "2 High",
+        "chaos_house_rules": "House Rules (Rev/Jump/Skip)"
+      },
+      "settings": {
+        "rankingMode": {
+          "label": "Card Ranking",
+          "options": {
+            "ace_high": "Ace High (A > 2 > K..3)",
+            "two_high": "2 High (2 > A > K..3)"
+          }
+        },
+        "firstRoundStarter": {
+          "label": "Round 1 Starter",
+          "options": {
+            "three_of_clubs": "Holder of 3 of Clubs",
+            "random": "Random"
+          }
+        },
+        "extraCardsToLowestAfterRound1": {
+          "label": "Extra Cards to Lowest Ranked [VERIFY]"
+        },
+        "allowReentryAfterPass": {
+          "label": "Allow Re-entry After Pass"
+        },
+        "endMode": {
+          "label": "Match End Mode",
+          "options": {
+            "target_score": "Target Score",
+            "fixed_rounds": "Fixed Rounds"
+          }
+        },
+        "targetScore": {
+          "label": "Target Score"
+        },
+        "fixedRounds": {
+          "label": "Fixed Rounds"
+        },
+        "prezidanPoints": {
+          "label": "Prezidan Points"
+        },
+        "visPrezidanPoints": {
+          "label": "Vis-Prezidan Points"
+        },
+        "neutralPoints": {
+          "label": "Neutral Points"
+        },
+        "revolutionOnQuad": {
+          "label": "Revolution on 4-of-a-Kind"
+        },
+        "jumpInIdentical": {
+          "label": "Jump-In Identical Set"
+        },
+        "skipOnEqualRank": {
+          "label": "Skip on Equal Rank"
+        }
+      },
+      "hints": {
+        "nextRound": "Start the next round.",
+        "exchangeLowest": "Return your lowest cards in the title exchange.",
+        "playLowest": "Play {{count}}x {{rank}} (lowest winning set; save bombs).",
+        "passWarn": "No beating set; passing hands control to the trick leader."
+      }
+    },
+    "satat": {
+      "title": "Satat",
+      "tagline": "Mauritian 2v2 trick-taking with 2 of Hearts trump supremacy, table signals, and Kapot.",
+      "teamA": "Team A",
+      "teamB": "Team B",
+      "partnerLabel": "Partner",
+      "opponentLeft": "Opponent Left",
+      "opponentRight": "Opponent Right",
+      "trumpLabel": "Trump: {{suit}}",
+      "tricksLabel": "Tricks A {{a}} - {{b}} B",
+      "scoresLabel": "Score A {{a}} - {{b}} B",
+      "callTrumpPrompt": "Choose the Trump Suit",
+      "reshuffle": "Request Reshuffle ({{used}}/{{max}})",
+      "trickHistoryToggle": "Trick History ({{count}})",
+      "kapotDecisionPrompt": "7-0 Sweep! Stop here for {{pts7}} pts or push for 13-0 ({{pts13}} pts)?",
+      "kapotStop": "Stop at 7-0",
+      "kapotPush": "Push for 13-0!",
+      "kapotCelebration": "KAPOT! {{team}} swept {{kind}}!",
+      "kapotExchangeGive": "Select {{count}} trump(s) to give to winner",
+      "kapotExchangeReturn": "Select {{count}} unwanted card(s) to return to loser",
+      "signalsTitle": "Table Signals",
+      "signals": {
+        "pile": "Pilé",
+        "grate": "Graté",
+        "vire": "Viré",
+        "lese": "Lésé"
+      },
+      "signalMeanings": {
+        "pile": "Holds Ace or top remaining card",
+        "grate": "Playing last card of suit",
+        "vire": "Switch suits or play trump",
+        "lese": "Let opponent take the trick"
+      },
+      "signalCooldown": "Wait {{sec}}s",
+      "presets": {
+        "standard7": "Standard (Target 7)",
+        "quick3": "Quick (Target 3)",
+        "medium5": "Medium (Target 5)",
+        "long10": "Long (Target 10)"
+      },
+      "settings": {
+        "targetScore": {
+          "label": "Target Points",
+          "description": "Points required to win the match (default 7)."
+        },
+        "normalWinPoints": {
+          "label": "Normal Win Points"
+        },
+        "kapot7Points": {
+          "label": "Kapot 7-0 Points"
+        },
+        "kapot13Points": {
+          "label": "Kapot 13-0 Points"
+        },
+        "maxReshufflesPerRound": {
+          "label": "Max Reshuffles [VERIFY]",
+          "description": "Allowed when Trump Maker holds no J, Q, or K (default 2)."
+        },
+        "twoHeartsAlwaysWinsAndCountsAsHearts": {
+          "label": "2 of Hearts Always Wins [VERIFY]",
+          "description": "2 of Hearts may be played anytime, wins trick, counts as Hearts."
+        },
+        "twoHeartsLedAllowsAnyCard": {
+          "label": "Led 2 of Hearts Allows Any Card [VERIFY]",
+          "description": "Followers may play any card when 2 of Hearts is led."
+        },
+        "keepSevenZeroOnFailedPush": {
+          "label": "Keep 7-0 on Failed 13-0 Push [VERIFY]",
+          "description": "If pushing for 13-0 and losing a trick, keep the 7-0 result."
+        },
+        "kapotExchangeEnabled": {
+          "label": "Kapot Trump Exchange"
+        },
+        "kapotNoTrumpGivesNothing": {
+          "label": "Loser With No Trump Gives Nothing [VERIFY]",
+          "description": "Skip exchange if loser holds no trump cards."
+        },
+        "signalVisibility": {
+          "label": "Signal Visibility",
+          "options": {
+            "everyone": "Everyone",
+            "partner_only": "Partner Only"
+          }
+        },
+        "signalCooldownSec": {
+          "label": "Signal Cooldown (sec)"
+        },
+        "enableBotPartnerSignals": {
+          "label": "Bot Partner Signals"
+        }
+      },
+      "hints": {
+        "callTrump": "Name {{suit}} as trump (strongest in your 5-card hand).",
+        "kapotDecision": "Consider your trumps before pushing for 13-0.",
+        "defaultMove": "Select a legal move.",
+        "playBasic": "Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}.",
+        "playFull": "Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}. Play conservatively to protect winners.",
+        "playWithSignal": "Partner signaled {{signal}}! Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}."
+      }
+    },
+    "romi": {
+      "title": "Romi",
+      "tagline": "Mauritian-configurable Rummy with sets, runs, jokers, layoffs, and deadwood scoring.",
+      "meldSet": "Meld Set",
+      "meldRun": "Meld Run",
+      "discard": "Discard Selected",
+      "drawStock": "Draw Stock",
+      "drawDiscard": "Draw Discard",
+      "meldsTitle": "Table Melds",
+      "layOffPrompt": "Select 1 card, then tap a table meld below to lay off.",
+      "presets": {
+        "proposedDefault": "Proposed Default (0-pt Open)",
+        "classic30": "30-pt Pure Run Open"
+      },
+      "settings": {
+        "deckCountMode": {
+          "label": "Decks [VERIFY]",
+          "options": {
+            "1": "1 Deck",
+            "2": "2 Decks",
+            "auto": "Auto (1 or 2)"
+          }
+        },
+        "jokersPerDeck": {
+          "label": "Jokers per Deck [VERIFY]"
+        },
+        "dealCount2P": {
+          "label": "2-Player Deal Size [VERIFY]"
+        },
+        "dealCount3Plus": {
+          "label": "3+ Player Deal Size [VERIFY]"
+        },
+        "aceRunMode": {
+          "label": "Ace in Runs [VERIFY]",
+          "options": {
+            "both": "Low or High",
+            "low": "Low Only (A-2-3)",
+            "high": "High Only (Q-K-A)"
+          }
+        },
+        "allowWrapAround": {
+          "label": "Allow K-A-2 Wrap-Around [VERIFY]"
+        },
+        "openingMeldMinPoints": {
+          "label": "Opening Meld Min Points [VERIFY]",
+          "description": "Minimum points required for first meld (0 or 30)."
+        },
+        "requirePureSequence": {
+          "label": "Require Pure Sequence [VERIFY]"
+        },
+        "jokerRule": {
+          "label": "Joker Rule [VERIFY]",
+          "options": {
+            "wild_any": "Wild Any",
+            "one_per_meld": "Max 1 per Meld",
+            "none": "No Jokers in Melds"
+          }
+        },
+        "allowLayOff": {
+          "label": "Allow Laying Off on Melds [VERIFY]"
+        },
+        "acePoints": {
+          "label": "Ace Point Value [VERIFY]",
+          "options": {
+            "1": "1 pt",
+            "11": "11 pts"
+          }
+        },
+        "targetScore": {
+          "label": "Match Target Score [VERIFY]"
+        }
+      },
+      "hints": {
+        "suggestMeld": "Meld highlighted {{count}} cards now!",
+        "suggestLayOff": "Lay off highlighted card onto an existing meld.",
+        "discardHighDeadwood": "Discard highlighted high-point card ({{points}} pts) to cut deadwood.",
+        "discardSafe": "Discard highlighted card ({{points}} pts); keep pairs and jokers.",
+        "drawTurn": "Draw from Stock or Discard pile to start your turn."
+      }
+    },
+    "fammeP": {
+      "title": "Famme P",
+      "tagline": "Old Maid with one Queen removed; match pairs, draw from your neighbor, and avoid the Famme P.",
+      "discardAllPairs": "Discard All Pairs",
+      "discardPair": "Discard Pair",
+      "drawPrompt": "Tap a face-down card from {{neighbor}} ({{count}} left) to draw.",
+      "neighborTitle": "{{neighbor}}'s Hand",
+      "loserBanner": "{{player}} is left holding the Famme P!",
+      "lossesLabel": "Losses: {{count}}",
+      "presets": {
+        "proposedDefault": "Proposed Default (Q Spades, Rank Pairs)",
+        "colorPairs": "Rank + Color Pairs"
+      },
+      "settings": {
+        "oddQueenSuit": {
+          "label": "Famme P Queen Suit [VERIFY]",
+          "description": "Which Queen remains unmatched as the Famme P."
+        },
+        "pairRule": {
+          "label": "Pair Matching Rule [VERIFY]",
+          "options": {
+            "rank_only": "Rank Only",
+            "rank_and_color": "Rank + Color"
+          }
+        },
+        "matchMode": {
+          "label": "Match Format [VERIFY]",
+          "options": {
+            "fixed_rounds": "Fixed Rounds",
+            "elimination_losses": "Eliminate at N Losses"
+          }
+        },
+        "fixedRounds": {
+          "label": "Fixed Rounds [VERIFY]"
+        },
+        "lossLimit": {
+          "label": "Loss Elimination Limit [VERIFY]"
+        }
+      },
+      "hints": {
+        "discardPairs": "{{count}} matching pair(s) ready to discard!",
+        "drawNeighbor": "Draw any card from your neighbor ({{count}} cards remaining)."
+      }
+    }
+  },
+  "tutorials": {
+    "blackjack": {
+      "steps": {
+        "bet": {
+          "title": "Step 1: Place Your Bet",
+          "description": "Every round starts with a wager. Click 'Do This Move' to bet $10 and deal the cards."
+        },
+        "double": {
+          "title": "Step 2: Double Down on 11",
+          "description": "You were dealt 8 + 3 = 11 against a dealer 6. Basic strategy says Double Down to maximize profit!"
+        }
+      }
+    },
+    "goFish": {
+      "steps": {
+        "askAce": {
+          "title": "Step 1: Ask for a Rank You Hold",
+          "description": "You hold three Aces. Ask Bot 1 for Aces to complete a book of four!"
+        },
+        "askMiss": {
+          "title": "Step 2: Going Fishing",
+          "description": "When an opponent has none of the rank you asked for, you draw from the Pond."
+        }
+      }
+    },
+    "solitaire": {
+      "steps": {
+        "foundation": {
+          "title": "Step 1: Build Foundations from Ace",
+          "description": "Aces go straight to their matching suit Foundation pile to start building upward."
+        },
+        "draw": {
+          "title": "Step 2: Draw from Stock",
+          "description": "Draw from the Stock pile when you want new cards in the Waste pile."
+        }
+      }
+    },
+    "satat": {
+      "steps": {
+        "trump": {
+          "title": "Step 1: Name Trump from 5 Cards",
+          "description": "Dealer gives 5 cards first. As Trump Maker, choose your strongest suit (Spades) before the remaining 8 cards are dealt."
+        },
+        "twoHearts": {
+          "title": "Step 2: Play the 2 of Hearts",
+          "description": "The 2 of Hearts is the highest card in Satat! It can be played anytime and always wins the trick."
+        },
+        "kapot": {
+          "title": "Step 3: Kapot 7-0 Decision",
+          "description": "Winning the first 7 tricks earns a Kapot! Stop at 7-0 for 2 points or push for 13-0 (3 points)."
+        }
+      }
+    }
+  },
+  "auth": {
+    "title": "Sign In or Play as Guest",
+    "subtitle": "Guest accounts can be upgraded later while keeping your user ID and stats.",
+    "guestTitle": "Quick Guest Play",
+    "guestButton": "Play as Guest",
+    "emailLogin": "Email Sign In",
+    "emailRegister": "Create Account",
+    "googleButton": "Continue with Google",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "displayNameLabel": "Display Name",
+    "submitLogin": "Sign In",
+    "submitRegister": "Register",
+    "logout": "Sign Out",
+    "profileTitle": "Your Profile",
+    "userIdLabel": "User ID",
+    "accountTypeGuest": "Guest Account",
+    "accountTypeFull": "Verified Account",
+    "avatarLabel": "Avatar",
+    "saveProfile": "Save Profile",
+    "profileSaved": "Profile updated.",
+    "upgradeTitle": "Upgrade Guest to Full Account",
+    "upgradeDesc": "Keep your exact user ID and stats when adding an email and password.",
+    "upgradeButton": "Upgrade Account",
+    "upgradeSuccess": "Account upgraded! Your user ID was preserved."
+  },
+  "lobby": {
+    "title": "Multiplayer Lobby",
+    "signInPrompt": "Sign in or play as a guest to create or join multiplayer rooms.",
+    "joinByCodeTitle": "Join by 6-Character Code",
+    "codePlaceholder": "ABC234",
+    "joinButton": "Join",
+    "quickPlayButton": "Quick Play",
+    "createRoomTitle": "Create Room",
+    "createRoomButton": "Create Room",
+    "browserTitle": "Public Rooms",
+    "refreshButton": "Refresh",
+    "noRooms": "No public rooms open yet. Create one!",
+    "spectateButton": "Spectate",
+    "seatsCount": "{{seated}}/{{max}} seats",
+    "spectatorsCount": "{{count}} watching",
+    "presets": {
+      "casual": "Casual",
+      "competitive": "Competitive (Ranked)",
+      "fast": "Fast"
+    },
+    "settings": {
+      "gameId": {
+        "label": "Game"
+      },
+      "preset": {
+        "label": "Rules Preset"
+      },
+      "maxPlayers": {
+        "label": "Max Players"
+      },
+      "deckCountMode": {
+        "label": "Deck Count Mode",
+        "options": {
+          "auto": "Auto",
+          "manual": "Manual"
+        }
+      },
+      "manualDeckCount": {
+        "label": "Manual Decks"
+      },
+      "timerMode": {
+        "label": "Turn Timer",
+        "options": {
+          "off": "Off",
+          "15s": "15s",
+          "30s": "30s",
+          "60s": "60s",
+          "custom": "Custom"
+        }
+      },
+      "customTimerSeconds": {
+        "label": "Custom Timer (sec)"
+      },
+      "hintsAllowed": {
+        "label": "Hints Allowed"
+      },
+      "targetValue": {
+        "label": "Target Score / Rounds"
+      },
+      "randomizedSeating": {
+        "label": "Randomized Seating & Dealer"
+      },
+      "isPublic": {
+        "label": "Public Room"
+      },
+      "allowSpectators": {
+        "label": "Allow Spectators"
+      },
+      "ranked": {
+        "label": "Ranked Match"
+      },
+      "reconnectGraceSeconds": {
+        "label": "Reconnect Grace (sec)"
+      },
+      "allowFreeTextChat": {
+        "label": "Allow Free-Text Chat"
+      }
+    },
+    "room": {
+      "codeLabel": "Room Code",
+      "copyInvite": "Copy Invite Link",
+      "inviteCopied": "Invite link copied!",
+      "leaveRoom": "Leave Room",
+      "ready": "Ready",
+      "notReady": "Not Ready",
+      "toggleReady": "Ready Up",
+      "cancelReady": "Cancel Ready",
+      "hostBadge": "Host",
+      "botBadge": "Bot",
+      "teamBadge": "Team {{team}}",
+      "emptySeat": "Empty Seat",
+      "addBot": "Add Bot",
+      "removeBot": "Remove Bot",
+      "kick": "Kick",
+      "makeHost": "Make Host",
+      "requestSwap": "Swap",
+      "swapPrompt": "Player in seat {{seat}} wants to swap seats with you.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "spectatorsTitle": "Spectators ({{count}})",
+      "claimSeat": "Claim Open Seat",
+      "startMatch": "Start Match",
+      "roomStarted": "Match started! (Networked gameplay unlocks in Phase 4.)",
+      "chatTitle": "Room Chat",
+      "chatPlaceholder": "Say hello...",
+      "sendChat": "Send",
+      "kickedNotice": "You were removed from the room by the host."
+    }
+  },
+  "multiplayer": {
+    "connection": {
+      "connected": "Connected",
+      "reconnecting": "Reconnecting...",
+      "disconnected": "Disconnected"
+    },
+    "unrankedByHint": "Unranked (Hint Used)",
+    "botTakeoverBanner": "A bot took over your seat while you were away or timed out.",
+    "reclaimSeat": "Reclaim Seat",
+    "yourTurn": "Your Turn",
+    "waitingTurn": "Waiting for other players...",
+    "requestHint": "Ask Hint",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "report": "Report",
+    "reported": "Reported",
+    "emotes": {
+      "title": "Quick Chat & Emotes",
+      "phrases": {
+        "good_luck": "Good luck!",
+        "nice_play": "Nice play!",
+        "thanks": "Thanks!",
+        "gg": "GG!",
+        "hurry_up": "Your turn!",
+        "oops": "Oops!"
+      }
+    },
+    "spectatorsBadge": "Watching: {{count}}",
+    "spectatorChat": {
+      "title": "Spectator Chat",
+      "placeholder": "Chat with other spectators..."
+    },
+    "achievementUnlocked": "Achievement Unlocked: {{title}}"
+  },
+  "social": {
+    "signInPrompt": "Sign in or play as a guest to manage friends and view leaderboards.",
+    "friendsTab": "Amis",
+    "leaderboardsTab": "Classements",
+    "friendCodeLabel": "Your Friend Code: {{code}}",
+    "searchPlaceholder": "Search username or friend code...",
+    "searchButton": "Search",
+    "addFriend": "Add Friend",
+    "acceptFriend": "Accept",
+    "declineFriend": "Decline",
+    "blockUser": "Block",
+    "unblockUser": "Unblock",
+    "inviteRoom": "Invite",
+    "spectateFriend": "Spectate",
+    "noFriends": "No friends added yet. Search by name or friend code above.",
+    "invitesTitle": "Room Invites",
+    "joinInvite": "Join {{code}}",
+    "presence": {
+      "online": "Online",
+      "in_game": "In Game",
+      "offline": "Offline"
+    }
+  },
+  "leaderboards": {
+    "title": "Classements",
+    "scope": {
+      "global": "Global",
+      "friends": "Friends",
+      "weekly": "Weekly"
+    },
+    "allGames": "All Games",
+    "empty": "No ranked matches recorded yet.",
+    "columns": {
+      "rank": "#",
+      "player": "Player",
+      "wins": "Wins",
+      "winRate": "Win %",
+      "points": "Points"
+    }
+  },
+  "profile": {
+    "levelLabel": "Level {{level}}",
+    "totalGamesLabel": "Total Games: {{count}}",
+    "bestStreakLabel": "Best Streak: {{count}}",
+    "displayedTitle": "Displayed Title",
+    "noTitle": "None",
+    "achievementsTitle": "Achievements ({{unlocked}}/{{total}})",
+    "recentMatchesTitle": "Recent Matches",
+    "verifyReplay": "Verify Replay",
+    "replayVerified": "Replay Verified! Seed {{seed}} reproduced exact final scores ({{actions}} actions).",
+    "replayMismatch": "Replay mismatch detected.",
+    "moderationTitle": "Moderation Reports",
+    "markReviewed": "Mark Reviewed",
+    "dismissReport": "Dismiss",
+    "noReports": "No open reports."
+  },
+  "titles": {
+    "novice_dealer": "Novice Dealer",
+    "card_shark": "Card Shark",
+    "kapot_master": "Kapot Master",
+    "sharp_snapper": "Sharp Snapper",
+    "prezidan": "Prezidan",
+    "dutch_caller": "Dutch Caller",
+    "poker_pro": "Poker Pro",
+    "mauritian_legend": "Mauritian Legend"
+  },
+  "achievements": {
+    "first_match": {
+      "title": "First Shuffle",
+      "desc": "Complete your first online match."
+    },
+    "first_win": {
+      "title": "First Victory",
+      "desc": "Win your first online match."
+    },
+    "five_matches": {
+      "title": "Regular Player",
+      "desc": "Complete 5 online matches."
+    },
+    "ten_wins": {
+      "title": "Card Shark",
+      "desc": "Win 10 online matches."
+    },
+    "twenty_five_matches": {
+      "title": "Table Veteran",
+      "desc": "Complete 25 online matches."
+    },
+    "hot_streak": {
+      "title": "Hot Streak",
+      "desc": "Win 3 matches in a row."
+    },
+    "blackjack_natural": {
+      "title": "Natural 21",
+      "desc": "Hit a natural Blackjack."
+    },
+    "blackjack_veteran": {
+      "title": "21 Veteran",
+      "desc": "Win 5 Blackjack matches."
+    },
+    "go_fish_collector": {
+      "title": "Book Collector",
+      "desc": "Complete 5 Go Fish books."
+    },
+    "solitaire_solver": {
+      "title": "Klondike Master",
+      "desc": "Win a game of Solitaire."
+    },
+    "holdem_pot": {
+      "title": "Pot Winner",
+      "desc": "Win a Texas Hold'em pot."
+    },
+    "holdem_shark": {
+      "title": "Hold'em Pro",
+      "desc": "Win 5 Texas Hold'em matches."
+    },
+    "bluff_buster": {
+      "title": "Bluff Buster",
+      "desc": "Catch a player cheating in Cheat."
+    },
+    "cheat_champion": {
+      "title": "Poker Face",
+      "desc": "Win 3 Cheat matches."
+    },
+    "sharp_snapper": {
+      "title": "Sharp Snapper",
+      "desc": "Land 3 successful snaps in Dutch."
+    },
+    "dutch_victor": {
+      "title": "Dutch Caller",
+      "desc": "Win after calling Dutch."
+    },
+    "dutch_master": {
+      "title": "Memory Maestro",
+      "desc": "Win 5 Dutch matches."
+    },
+    "prezidan_forever": {
+      "title": "Prezidan Forever",
+      "desc": "Finish as Prezidan 3 times."
+    },
+    "prezidan_winner": {
+      "title": "Hierarchy Ruler",
+      "desc": "Win 5 Prezidan matches."
+    },
+    "satat_trick_taker": {
+      "title": "Trick Taker",
+      "desc": "Win 10 tricks in Satat."
+    },
+    "kapot_master": {
+      "title": "Kapot Master",
+      "desc": "Win a 7-0 or 13-0 Kapot in Satat."
+    },
+    "satat_signaler": {
+      "title": "Table Tactician",
+      "desc": "Send 5 table signals in Satat."
+    },
+    "trump_caller": {
+      "title": "Trump Maker",
+      "desc": "Call trump 3 times in Satat."
+    },
+    "romi_winner": {
+      "title": "Romi Melder",
+      "desc": "Win a Romi match."
+    },
+    "famme_p_survivor": {
+      "title": "Odd Queen Dodger",
+      "desc": "Win a Famme P match."
+    },
+    "mauritian_legend": {
+      "title": "Mauritian Legend",
+      "desc": "Win 25 online matches across any games."
+    }
+  }
+}
