@@ -6,7 +6,10 @@ export type GameId =
   | 'texas-holdem'
   | 'cheat'
   | 'dutch'
-  | 'prezidan';
+  | 'prezidan'
+  | 'satat'
+  | 'romi'
+  | 'famme-p';
 
 export interface SoloGameStats {
   readonly games: number;

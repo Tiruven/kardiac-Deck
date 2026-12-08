@@ -29,17 +29,18 @@ function card(suit: Suit, rank: Rank, deckIndex = 0): StandardCard {
   };
 }
 
-export interface TutorialStep<Action> {
+export interface TutorialStep<Action, State = unknown> {
   readonly id: string;
   readonly titleKey: string;
   readonly descriptionKey: string;
   readonly action: Action;
+  readonly resetState?: () => State;
 }
 
 export interface TutorialScript<State, Action> {
   readonly gameId: string;
   readonly createInitialState: () => State;
-  readonly steps: readonly TutorialStep<Action>[];
+  readonly steps: readonly TutorialStep<Action, State>[];
 }
 
 export function createBlackjackTutorial(): TutorialScript<BlackjackState, BlackjackAction> {
@@ -176,3 +177,5 @@ export function createSolitaireTutorial(): TutorialScript<SolitaireState, Solita
     ],
   };
 }
+
+export { createSatatTutorial } from './satat-tutorial.js';

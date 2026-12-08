@@ -5,23 +5,29 @@ import type {
   BlackjackViewData,
   CheatViewData,
   DutchViewData,
+  FammePViewData,
   GoFishViewData,
   HighCardViewData,
   HoldemViewData,
   PrezidanViewData,
+  RomiViewData,
+  SatatViewData,
   SolitaireViewData,
 } from '@card-game/engine';
 import type { Hint } from '@card-game/hints';
 import {
+  SATAT_SIGNALS,
   isHiddenCard,
   type ConnectionStatus,
   type EmoteId,
   type QuickPhraseId,
   type RoomSnapshot,
+  type SatatSignalId,
   type ServerEmoteMessage,
   type ServerGameStateMessage,
   type ServerHintResponseMessage,
   type ServerRoomErrorMessage,
+  type ServerSignalMessage,
 } from '@card-game/shared';
 import { Card, Hand, Pile } from '@card-game/ui-cards';
 import { createColyseusClient } from '../services/api.js';
@@ -75,6 +81,7 @@ export function OnlineGameView({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showPokerRankings, setShowPokerRankings] = useState(false);
   const [selectedCardIds, setSelectedCardIds] = useState<string[]>([]);
+  const [satatSignals, setSatatSignals] = useState<ServerSignalMessage[]>([]);
   const seqRef = useRef(1);
   const intentionalLeaveRef = useRef(false);
   const onReconnectRef = useRef(onRoomReconnected);
@@ -103,6 +110,10 @@ export function OnlineGameView({
     room.onMessage('room_error', (err: ServerRoomErrorMessage) => {
       setPendingSeq(null);
       setErrorMsg(err.code);
+    });
+
+    room.onMessage('satat_signal', (msg: ServerSignalMessage) => {
+      setSatatSignals((prev) => [...prev, msg].slice(-6));
     });
 
     room.onLeave(() => {
@@ -611,6 +622,253 @@ export function OnlineGameView({
       );
     }
 
+    if (gameState.gameId === 'satat') {
+      const data = gameState.view.data as SatatViewData;
+      const myIdx = user ? data.players.indexOf(user.id) : 0;
+      const partnerId = data.players[(myIdx + 2) % 4]!;
+      const leftId = data.players[(myIdx + 1) % 4]!;
+      const rightId = data.players[(myIdx + 3) % 4]!;
+      const latestSignal = satatSignals[satatSignals.length - 1] ?? null;
+
+      return (
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+            <span className="rounded-full bg-black/30 px-3 py-1">
+              {t('games.satat.scoresLabel', { a: data.teamScores.A, b: data.teamScores.B })}
+            </span>
+            <span>
+              {t('games.satat.tricksLabel', { a: data.teamTricks.A, b: data.teamTricks.B })}
+            </span>
+            {data.trumpSuit ? (
+              <span className="rounded-full bg-amber-400/25 px-3 py-1 text-amber-100">
+                {t('games.satat.trumpLabel', { suit: t(`cards.suits.${data.trumpSuit}`) })}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="rounded-xl bg-black/25 px-3 py-1 text-xs font-semibold">
+            {t('games.satat.partnerLabel')}: {seatName(partnerId)} ({data.handCounts[partnerId] ?? 0})
+          </div>
+
+          <div className="flex w-full items-center justify-between gap-2 text-xs">
+            <div className="rounded-xl bg-black/25 px-3 py-1">
+              {seatName(leftId)} ({data.handCounts[leftId] ?? 0})
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {data.currentTrick.map((entry) => (
+                <div key={entry.card.id} className="flex flex-col items-center gap-1">
+                  <Card
+                    card={entry.card}
+                    compact
+                    jokerLabel={t('cards.joker')}
+                    ariaLabel={formatCardAriaLabel(entry.card, t)}
+                  />
+                  <span className="text-[10px]">{seatName(entry.player)}</span>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-xl bg-black/25 px-3 py-1">
+              {seatName(rightId)} ({data.handCounts[rightId] ?? 0})
+            </div>
+          </div>
+
+          {latestSignal ? (
+            <div className="animate-bounce rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-slate-950">
+              {latestSignal.name}: {t(`games.satat.signals.${latestSignal.signal}`)}
+            </div>
+          ) : null}
+
+          {gameState.phase === 'play' ? (
+            <div className="flex flex-wrap justify-center gap-1.5 text-xs">
+              {SATAT_SIGNALS.map((sig) => (
+                <button
+                  key={sig}
+                  type="button"
+                  onClick={() => room.send('satat_signal', { signal: sig as SatatSignalId })}
+                  className="rounded-lg border border-amber-300/60 bg-amber-500/20 px-2.5 py-1 font-bold text-amber-100 hover:bg-amber-500/35"
+                >
+                  {t(`games.satat.signals.${sig}`)}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {data.hand.length > 0 ? (
+            <Hand
+              cards={data.hand}
+              layout={handLayout}
+              selectedIds={new Set(selectedCardIds)}
+              jokerLabel={t('cards.joker')}
+              getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+              onCardClick={(card) => {
+                if (isHiddenCard(card) || !user || pendingSeq !== null) return;
+                if (gameState.phase === 'kapot_exchange') {
+                  setSelectedCardIds((prev) =>
+                    prev.includes(card.id)
+                      ? prev.filter((id) => id !== card.id)
+                      : [...prev, card.id],
+                  );
+                  return;
+                }
+                const playAct = gameState.legalActions.find(
+                  (a) =>
+                    typeof a === 'object' &&
+                    a !== null &&
+                    (a as { type?: string; cardId?: string }).type === 'play_card' &&
+                    (a as { cardId?: string }).cardId === card.id,
+                );
+                if (playAct) sendAction(playAct);
+              }}
+            />
+          ) : null}
+        </div>
+      );
+    }
+
+    if (gameState.gameId === 'romi') {
+      const data = gameState.view.data as RomiViewData;
+      return (
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-wrap justify-center gap-2 text-xs">
+            {data.players.map((pid) => (
+              <div key={pid} className="rounded-xl bg-black/25 px-3 py-1">
+                {seatName(pid)}: {data.handCounts[pid] ?? 0} ({data.scores[pid] ?? 0})
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-4">
+            <Pile
+              label={t('sandbox.drawPile')}
+              count={data.stockCount}
+              faceDown
+              emptyLabel={t('sandbox.emptyPile')}
+            />
+            <Pile
+              label={t('sandbox.discardPile')}
+              count={data.discardCount}
+              topCard={data.topDiscard}
+              emptyLabel={t('sandbox.emptyPile')}
+              jokerLabel={t('cards.joker')}
+              getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+            />
+          </div>
+          {data.melds.length > 0 ? (
+            <div className="flex flex-wrap justify-center gap-2">
+              {data.melds.map((m) => (
+                <div key={m.id} className="rounded-xl bg-black/25 p-1.5">
+                  <Hand
+                    cards={m.cards}
+                    layout="row"
+                    compact
+                    jokerLabel={t('cards.joker')}
+                    getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : null}
+          {gameState.phase === 'play' && user && data.currentPlayer === user.id ? (
+            <div className="flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                disabled={selectedCardIds.length < 3 || pendingSeq !== null}
+                onClick={() =>
+                  sendAction({ type: 'meld', player: user.id, kind: 'set', cardIds: selectedCardIds })
+                }
+                className="min-h-[36px] rounded-xl bg-emerald-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+              >
+                {t('games.romi.meldSet')}
+              </button>
+              <button
+                type="button"
+                disabled={selectedCardIds.length < 3 || pendingSeq !== null}
+                onClick={() =>
+                  sendAction({ type: 'meld', player: user.id, kind: 'run', cardIds: selectedCardIds })
+                }
+                className="min-h-[36px] rounded-xl bg-emerald-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+              >
+                {t('games.romi.meldRun')}
+              </button>
+              <button
+                type="button"
+                disabled={selectedCardIds.length !== 1 || pendingSeq !== null}
+                onClick={() =>
+                  sendAction({ type: 'discard', player: user.id, cardId: selectedCardIds[0]! })
+                }
+                className="min-h-[36px] rounded-xl bg-rose-600 px-3 py-1 text-xs font-bold text-white disabled:opacity-50"
+              >
+                {t('games.romi.discard')}
+              </button>
+            </div>
+          ) : null}
+          {data.hand.length > 0 ? (
+            <Hand
+              cards={data.hand}
+              layout={handLayout}
+              selectedIds={new Set(selectedCardIds)}
+              jokerLabel={t('cards.joker')}
+              getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+              onCardClick={(card) => {
+                if (isHiddenCard(card)) return;
+                setSelectedCardIds((prev) =>
+                  prev.includes(card.id)
+                    ? prev.filter((id) => id !== card.id)
+                    : [...prev, card.id],
+                );
+              }}
+            />
+          ) : null}
+        </div>
+      );
+    }
+
+    if (gameState.gameId === 'famme-p') {
+      const data = gameState.view.data as FammePViewData;
+      return (
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-wrap justify-center gap-2 text-xs">
+            {data.players.map((pid) => (
+              <div key={pid} className="rounded-xl bg-black/25 px-3 py-1">
+                {seatName(pid)}: {data.handCounts[pid] ?? 0} ({t('games.fammeP.lossesLabel', { count: data.losses[pid] ?? 0 })})
+              </div>
+            ))}
+          </div>
+          {gameState.phase === 'draw_neighbor' &&
+          user &&
+          data.currentPlayer === user.id &&
+          data.neighborPlayer ? (
+            <div className="flex flex-wrap justify-center gap-1">
+              {Array.from({ length: data.neighborCardCount }, (_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={pendingSeq !== null}
+                  onClick={() =>
+                    sendAction({ type: 'draw_from_neighbor', player: user.id, cardIndex: idx })
+                  }
+                >
+                  <Card
+                    card={{ id: `n-${idx}`, hidden: true }}
+                    compact
+                    jokerLabel={t('cards.joker')}
+                    ariaLabel={`${seatName(data.neighborPlayer!)} #${idx + 1}`}
+                  />
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {data.hand.length > 0 ? (
+            <Hand
+              cards={data.hand}
+              layout={handLayout}
+              jokerLabel={t('cards.joker')}
+              getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+            />
+          ) : null}
+        </div>
+      );
+    }
+
     const solData = gameState.view.data as SolitaireViewData;
     return (
       <div className="text-center text-xs">
@@ -655,7 +913,14 @@ export function OnlineGameView({
   const displayedLegalActions = (gameState?.legalActions ?? []).filter((act) => {
     if (typeof act !== 'object' || act === null) return true;
     const tName = (act as { type?: string }).type;
-    if ((tName === 'play_claim' || tName === 'play_set') && (gameState?.legalActions.length ?? 0) > 12) {
+    if (
+      (tName === 'play_claim' ||
+        tName === 'play_set' ||
+        tName === 'discard' ||
+        tName === 'meld' ||
+        tName === 'draw_from_neighbor') &&
+      (gameState?.legalActions.length ?? 0) > 10
+    ) {
       return false;
     }
     return true;

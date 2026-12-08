@@ -7,4 +7,7 @@ export * from './holdem-bot.js';
 export * from './cheat-bot.js';
 export * from './dutch-bot.js';
 export * from './prezidan-bot.js';
+export * from './satat-bot.js';
+export * from './romi-bot.js';
+export * from './famme-p-bot.js';
 export * from './dispatch.js';

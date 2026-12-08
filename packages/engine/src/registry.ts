@@ -7,6 +7,9 @@ import { texasHoldemModule } from './games/texas-holdem.js';
 import { cheatModule } from './games/cheat.js';
 import { dutchModule } from './games/dutch.js';
 import { prezidanModule } from './games/prezidan.js';
+import { satatModule } from './games/satat.js';
+import { romiModule } from './games/romi.js';
+import { fammePModule } from './games/famme-p.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyGameModule = GameModule<any, any, any, any>;
@@ -53,4 +56,7 @@ export const gameRegistry = createGameRegistry()
   .register(texasHoldemModule)
   .register(cheatModule)
   .register(dutchModule)
-  .register(prezidanModule);
+  .register(prezidanModule)
+  .register(satatModule)
+  .register(romiModule)
+  .register(fammePModule);

@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        name: 'Card Game Collection',
-        short_name: 'CardGames',
+        name: 'Kardiac Deck',
+        short_name: 'Kardiac',
         description: 'Multiplayer and solo card game platform',
         theme_color: '#0f172a',
         background_color: '#0f172a',

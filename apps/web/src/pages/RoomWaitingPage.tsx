@@ -174,11 +174,10 @@ export function RoomWaitingPage({
             <div
               key={seat.seatIndex}
               data-testid={`seat-${seat.seatIndex}`}
-              className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 ${
-                seat.ready
-                  ? 'border-emerald-400 bg-emerald-50/40 dark:border-emerald-700 dark:bg-emerald-950/30'
-                  : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
-              }`}
+              className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 ${seat.ready
+                ? 'border-emerald-400 bg-emerald-50/40 dark:border-emerald-700 dark:bg-emerald-950/30'
+                : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+                }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -196,15 +195,19 @@ export function RoomWaitingPage({
                       {t('lobby.room.botBadge')}
                     </span>
                   ) : null}
+                  {seat.team ? (
+                    <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                      {t('lobby.room.teamBadge', { team: seat.team })}
+                    </span>
+                  ) : null}
                 </div>
 
                 {seat.userId ? (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      seat.ready
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                    }`}
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${seat.ready
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      }`}
                   >
                     {seat.ready ? t('lobby.room.ready') : t('lobby.room.notReady')}
                   </span>
@@ -282,11 +285,10 @@ export function RoomWaitingPage({
             <button
               type="button"
               onClick={() => room.send('toggle_ready')}
-              className={`min-h-[42px] rounded-xl px-5 py-2 text-sm font-bold text-white ${
-                selfSeat.ready
-                  ? 'bg-slate-600 hover:bg-slate-500'
-                  : 'bg-emerald-600 hover:bg-emerald-500'
-              }`}
+              className={`min-h-[42px] rounded-xl px-5 py-2 text-sm font-bold text-white ${selfSeat.ready
+                ? 'bg-slate-600 hover:bg-slate-500'
+                : 'bg-emerald-600 hover:bg-emerald-500'
+                }`}
             >
               {selfSeat.ready ? t('lobby.room.cancelReady') : t('lobby.room.toggleReady')}
             </button>

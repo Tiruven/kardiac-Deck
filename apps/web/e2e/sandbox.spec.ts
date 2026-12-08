@@ -6,7 +6,7 @@ test.describe('Phase 1 Sandbox', () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/?view=sandbox');
-    await expect(page.getByRole('heading', { name: 'Card Game Collection' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kardiac Deck' })).toBeVisible();
 
     const mobileOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

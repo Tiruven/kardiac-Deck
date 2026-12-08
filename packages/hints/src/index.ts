@@ -7,4 +7,7 @@ export * from './holdem-hint.js';
 export * from './cheat-hint.js';
 export * from './dutch-hint.js';
 export * from './prezidan-hint.js';
+export * from './satat-hint.js';
+export * from './romi-hint.js';
+export * from './famme-p-hint.js';
 export * from './dispatch.js';

@@ -13,6 +13,9 @@ import type {
   HoldemView,
   PrezidanAction,
   PrezidanView,
+  RomiAction,
+  SatatAction,
+  FammePAction,
   SolitaireAction,
   SolitaireView,
 } from '@card-game/engine';
@@ -26,6 +29,9 @@ import { createHoldemBot } from './holdem-bot.js';
 import { createCheatBot } from './cheat-bot.js';
 import { createDutchBot } from './dutch-bot.js';
 import { createPrezidanBot } from './prezidan-bot.js';
+import { createSatatBot, type SatatView } from './satat-bot.js';
+import { createRomiBot, type RomiView } from './romi-bot.js';
+import { createFammePBot, type FammePView } from './famme-p-bot.js';
 
 export function chooseBotActionForGame(
   gameId: string,
@@ -84,6 +90,24 @@ export function chooseBotActionForGame(
       return createPrezidanBot(difficulty).chooseAction(
         view as PrezidanView,
         legalActions as readonly PrezidanAction[],
+        rng,
+      );
+    case 'satat':
+      return createSatatBot(difficulty).chooseAction(
+        view as SatatView,
+        legalActions as readonly SatatAction[],
+        rng,
+      );
+    case 'romi':
+      return createRomiBot(difficulty).chooseAction(
+        view as RomiView,
+        legalActions as readonly RomiAction[],
+        rng,
+      );
+    case 'famme-p':
+      return createFammePBot(difficulty).chooseAction(
+        view as FammePView,
+        legalActions as readonly FammePAction[],
         rng,
       );
     default:

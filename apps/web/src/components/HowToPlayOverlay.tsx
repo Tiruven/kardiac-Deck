@@ -5,17 +5,20 @@ import {
   createBlackjackTutorial,
   createGoFishTutorial,
   createRng,
+  createSatatTutorial,
   createSolitaireTutorial,
   goFishModule,
+  satatModule,
   solitaireModule,
   type BlackjackState,
   type GoFishState,
+  type SatatState,
   type SolitaireState,
 } from '@card-game/engine';
 import { Hand } from '@card-game/ui-cards';
 import { formatCardAriaLabel } from '../utils/cardLabel.js';
 
-export type TutorialGameId = 'blackjack' | 'go-fish' | 'solitaire';
+export type TutorialGameId = 'blackjack' | 'go-fish' | 'solitaire' | 'satat';
 
 export interface HowToPlayOverlayProps {
   readonly gameId: TutorialGameId;
@@ -29,6 +32,7 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
   const tutorial = useMemo(() => {
     if (gameId === 'blackjack') return createBlackjackTutorial();
     if (gameId === 'go-fish') return createGoFishTutorial();
+    if (gameId === 'satat') return createSatatTutorial();
     return createSolitaireTutorial();
   }, [gameId]);
 
@@ -55,6 +59,16 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
       const next = goFishModule.apply(
         engineState as GoFishState,
         currentStep.action as Parameters<typeof goFishModule.apply>[1],
+        rng,
+      ).state;
+      setEngineState(next);
+    } else if (gameId === 'satat') {
+      const baseState = currentStep.resetState
+        ? (currentStep.resetState() as SatatState)
+        : (engineState as SatatState);
+      const next = satatModule.apply(
+        baseState,
+        currentStep.action as Parameters<typeof satatModule.apply>[1],
         rng,
       ).state;
       setEngineState(next);
@@ -121,6 +135,27 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
       );
     }
 
+    if (gameId === 'satat') {
+      const view = satatModule.viewFor(engineState as SatatState, 'human');
+      return (
+        <div className="flex flex-col gap-3 rounded-2xl bg-emerald-900 p-4 text-white">
+          <div className="flex flex-wrap gap-3 text-xs font-semibold">
+            <span>{t('games.satat.tricksLabel', { a: view.data.teamTricks.A, b: view.data.teamTricks.B })}</span>
+            {view.data.trumpSuit ? (
+              <span>{t('games.satat.trumpLabel', { suit: t(`cards.suits.${view.data.trumpSuit}`) })}</span>
+            ) : null}
+          </div>
+          <Hand
+            cards={view.data.hand}
+            layout="row"
+            compact
+            jokerLabel={t('cards.joker')}
+            getCardAriaLabel={(c) => formatCardAriaLabel(c, t)}
+          />
+        </div>
+      );
+    }
+
     const view = solitaireModule.viewFor(engineState as SolitaireState, 'human');
     return (
       <div className="flex flex-col gap-3 rounded-2xl bg-emerald-900 p-4 text-white">
@@ -148,7 +183,9 @@ export function HowToPlayOverlay({ gameId, onClose }: HowToPlayOverlayProps) {
       ? t('games.blackjack.title')
       : gameId === 'go-fish'
         ? t('games.goFish.title')
-        : t('games.solitaire.title');
+        : gameId === 'satat'
+          ? t('games.satat.title')
+          : t('games.solitaire.title');
 
   return (
     <div

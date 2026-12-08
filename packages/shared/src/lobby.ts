@@ -26,6 +26,9 @@ export const LOBBY_GAME_IDS = [
   'cheat',
   'dutch',
   'prezidan',
+  'satat',
+  'romi',
+  'famme-p',
 ] as const;
 
 export const lobbySettingsSchema = withSchemaMeta(
@@ -41,6 +44,9 @@ export const lobbySettingsSchema = withSchemaMeta(
         cheat: 'games.cheat.title',
         dutch: 'games.dutch.title',
         prezidan: 'games.prezidan.title',
+        satat: 'games.satat.title',
+        romi: 'games.romi.title',
+        'famme-p': 'games.fammeP.title',
       },
       order: 1,
     }),
@@ -207,6 +213,7 @@ export interface RoomSeat {
   readonly connected: boolean;
   readonly botControlled?: boolean;
   readonly timeoutCount?: number;
+  readonly team?: 'A' | 'B' | null;
 }
 
 export interface SpectatorInfo {

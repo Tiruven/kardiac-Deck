@@ -20,6 +20,18 @@ export const EMOTE_IDS = [
 ] as const;
 export type EmoteId = (typeof EMOTE_IDS)[number];
 
+export const SATAT_SIGNALS = ['pile', 'grate', 'vire', 'lese'] as const;
+export type SatatSignalId = (typeof SATAT_SIGNALS)[number];
+
+export interface ServerSignalMessage {
+  readonly id: string;
+  readonly userId: string;
+  readonly name: string;
+  readonly team: 'A' | 'B';
+  readonly signal: SatatSignalId;
+  readonly timestamp: number;
+}
+
 export type ConnectionStatus = 'connected' | 'reconnecting' | 'disconnected';
 
 export const SPECTATOR_VIEWER_ID = '__spectator__';

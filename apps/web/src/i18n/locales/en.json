@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Card Game Collection",
+    "title": "Kardiac Deck",
     "subtitle": "Offline Solo & Multiplayer",
     "nav": {
       "solo": "Solo Games",
@@ -624,6 +624,179 @@
         "playLowest": "Play {{count}}x {{rank}} (lowest winning set; save bombs).",
         "passWarn": "No beating set; passing hands control to the trick leader."
       }
+    },
+    "satat": {
+      "title": "Satat",
+      "tagline": "Mauritian 2v2 trick-taking with 2 of Hearts trump supremacy, table signals, and Kapot.",
+      "teamA": "Team A",
+      "teamB": "Team B",
+      "partnerLabel": "Partner",
+      "opponentLeft": "Opponent Left",
+      "opponentRight": "Opponent Right",
+      "trumpLabel": "Trump: {{suit}}",
+      "tricksLabel": "Tricks A {{a}} - {{b}} B",
+      "scoresLabel": "Score A {{a}} - {{b}} B",
+      "callTrumpPrompt": "Choose the Trump Suit",
+      "reshuffle": "Request Reshuffle ({{used}}/{{max}})",
+      "trickHistoryToggle": "Trick History ({{count}})",
+      "kapotDecisionPrompt": "7-0 Sweep! Stop here for {{pts7}} pts or push for 13-0 ({{pts13}} pts)?",
+      "kapotStop": "Stop at 7-0",
+      "kapotPush": "Push for 13-0!",
+      "kapotCelebration": "KAPOT! {{team}} swept {{kind}}!",
+      "kapotExchangeGive": "Select {{count}} trump(s) to give to winner",
+      "kapotExchangeReturn": "Select {{count}} unwanted card(s) to return to loser",
+      "signalsTitle": "Table Signals",
+      "signals": {
+        "pile": "Pilé",
+        "grate": "Graté",
+        "vire": "Viré",
+        "lese": "Lésé"
+      },
+      "signalMeanings": {
+        "pile": "Holds Ace or top remaining card",
+        "grate": "Playing last card of suit",
+        "vire": "Switch suits or play trump",
+        "lese": "Let opponent take the trick"
+      },
+      "signalCooldown": "Wait {{sec}}s",
+      "presets": {
+        "standard7": "Standard (Target 7)",
+        "quick3": "Quick (Target 3)",
+        "medium5": "Medium (Target 5)",
+        "long10": "Long (Target 10)"
+      },
+      "settings": {
+        "targetScore": {
+          "label": "Target Points",
+          "description": "Points required to win the match (default 7)."
+        },
+        "normalWinPoints": { "label": "Normal Win Points" },
+        "kapot7Points": { "label": "Kapot 7-0 Points" },
+        "kapot13Points": { "label": "Kapot 13-0 Points" },
+        "maxReshufflesPerRound": {
+          "label": "Max Reshuffles [VERIFY]",
+          "description": "Allowed when Trump Maker holds no J, Q, or K (default 2)."
+        },
+        "twoHeartsAlwaysWinsAndCountsAsHearts": {
+          "label": "2 of Hearts Always Wins [VERIFY]",
+          "description": "2 of Hearts may be played anytime, wins trick, counts as Hearts."
+        },
+        "twoHeartsLedAllowsAnyCard": {
+          "label": "Led 2 of Hearts Allows Any Card [VERIFY]",
+          "description": "Followers may play any card when 2 of Hearts is led."
+        },
+        "keepSevenZeroOnFailedPush": {
+          "label": "Keep 7-0 on Failed 13-0 Push [VERIFY]",
+          "description": "If pushing for 13-0 and losing a trick, keep the 7-0 result."
+        },
+        "kapotExchangeEnabled": { "label": "Kapot Trump Exchange" },
+        "kapotNoTrumpGivesNothing": {
+          "label": "Loser With No Trump Gives Nothing [VERIFY]",
+          "description": "Skip exchange if loser holds no trump cards."
+        },
+        "signalVisibility": {
+          "label": "Signal Visibility",
+          "options": {
+            "everyone": "Everyone",
+            "partner_only": "Partner Only"
+          }
+        },
+        "signalCooldownSec": { "label": "Signal Cooldown (sec)" },
+        "enableBotPartnerSignals": { "label": "Bot Partner Signals" }
+      },
+      "hints": {
+        "callTrump": "Name {{suit}} as trump (strongest in your 5-card hand).",
+        "kapotDecision": "Consider your trumps before pushing for 13-0.",
+        "defaultMove": "Select a legal move.",
+        "playBasic": "Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}.",
+        "playFull": "Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}. Play conservatively to protect winners.",
+        "playWithSignal": "Partner signaled {{signal}}! Trumps left: {{trumpRemaining}} | Tricks needed: {{tricksNeeded}}."
+      }
+    },
+    "romi": {
+      "title": "Romi",
+      "tagline": "Mauritian-configurable Rummy with sets, runs, jokers, layoffs, and deadwood scoring.",
+      "meldSet": "Meld Set",
+      "meldRun": "Meld Run",
+      "discard": "Discard Selected",
+      "drawStock": "Draw Stock",
+      "drawDiscard": "Draw Discard",
+      "meldsTitle": "Table Melds",
+      "layOffPrompt": "Select 1 card, then tap a table meld below to lay off.",
+      "presets": {
+        "proposedDefault": "Proposed Default (0-pt Open)",
+        "classic30": "30-pt Pure Run Open"
+      },
+      "settings": {
+        "deckCountMode": {
+          "label": "Decks [VERIFY]",
+          "options": { "auto": "Auto (1 or 2)", "1": "1 Deck", "2": "2 Decks" }
+        },
+        "jokersPerDeck": { "label": "Jokers per Deck [VERIFY]" },
+        "dealCount2P": { "label": "2-Player Deal Size [VERIFY]" },
+        "dealCount3Plus": { "label": "3+ Player Deal Size [VERIFY]" },
+        "aceRunMode": {
+          "label": "Ace in Runs [VERIFY]",
+          "options": { "both": "Low or High", "low": "Low Only (A-2-3)", "high": "High Only (Q-K-A)" }
+        },
+        "allowWrapAround": { "label": "Allow K-A-2 Wrap-Around [VERIFY]" },
+        "openingMeldMinPoints": {
+          "label": "Opening Meld Min Points [VERIFY]",
+          "description": "Minimum points required for first meld (0 or 30)."
+        },
+        "requirePureSequence": { "label": "Require Pure Sequence [VERIFY]" },
+        "jokerRule": {
+          "label": "Joker Rule [VERIFY]",
+          "options": { "wild_any": "Wild Any", "one_per_meld": "Max 1 per Meld", "none": "No Jokers in Melds" }
+        },
+        "allowLayOff": { "label": "Allow Laying Off on Melds [VERIFY]" },
+        "acePoints": {
+          "label": "Ace Point Value [VERIFY]",
+          "options": { "1": "1 pt", "11": "11 pts" }
+        },
+        "targetScore": { "label": "Match Target Score [VERIFY]" }
+      },
+      "hints": {
+        "suggestMeld": "Meld highlighted {{count}} cards now!",
+        "suggestLayOff": "Lay off highlighted card onto an existing meld.",
+        "discardHighDeadwood": "Discard highlighted high-point card ({{points}} pts) to cut deadwood.",
+        "discardSafe": "Discard highlighted card ({{points}} pts); keep pairs and jokers.",
+        "drawTurn": "Draw from Stock or Discard pile to start your turn."
+      }
+    },
+    "fammeP": {
+      "title": "Famme P",
+      "tagline": "Old Maid with one Queen removed; match pairs, draw from your neighbor, and avoid the Famme P.",
+      "discardAllPairs": "Discard All Pairs",
+      "discardPair": "Discard Pair",
+      "drawPrompt": "Tap a face-down card from {{neighbor}} ({{count}} left) to draw.",
+      "neighborTitle": "{{neighbor}}'s Hand",
+      "loserBanner": "{{player}} is left holding the Famme P!",
+      "lossesLabel": "Losses: {{count}}",
+      "presets": {
+        "proposedDefault": "Proposed Default (Q Spades, Rank Pairs)",
+        "colorPairs": "Rank + Color Pairs"
+      },
+      "settings": {
+        "oddQueenSuit": {
+          "label": "Famme P Queen Suit [VERIFY]",
+          "description": "Which Queen remains unmatched as the Famme P."
+        },
+        "pairRule": {
+          "label": "Pair Matching Rule [VERIFY]",
+          "options": { "rank_only": "Rank Only", "rank_and_color": "Rank + Color" }
+        },
+        "matchMode": {
+          "label": "Match Format [VERIFY]",
+          "options": { "fixed_rounds": "Fixed Rounds", "elimination_losses": "Eliminate at N Losses" }
+        },
+        "fixedRounds": { "label": "Fixed Rounds [VERIFY]" },
+        "lossLimit": { "label": "Loss Elimination Limit [VERIFY]" }
+      },
+      "hints": {
+        "discardPairs": "{{count}} matching pair(s) ready to discard!",
+        "drawNeighbor": "Draw any card from your neighbor ({{count}} cards remaining)."
+      }
     }
   },
   "tutorials": {
@@ -660,6 +833,22 @@
         "draw": {
           "title": "Step 2: Draw from Stock",
           "description": "Draw from the Stock pile when you want new cards in the Waste pile."
+        }
+      }
+    },
+    "satat": {
+      "steps": {
+        "trump": {
+          "title": "Step 1: Name Trump from 5 Cards",
+          "description": "Dealer gives 5 cards first. As Trump Maker, choose your strongest suit (Spades) before the remaining 8 cards are dealt."
+        },
+        "twoHearts": {
+          "title": "Step 2: Play the 2 of Hearts",
+          "description": "The 2 of Hearts is the highest card in Satat! It can be played anytime and always wins the trick."
+        },
+        "kapot": {
+          "title": "Step 3: Kapot 7-0 Decision",
+          "description": "Winning the first 7 tricks earns a Kapot! Stop at 7-0 for 2 points or push for 13-0 (3 points)."
         }
       }
     }
@@ -779,6 +968,7 @@
       "cancelReady": "Cancel Ready",
       "hostBadge": "Host",
       "botBadge": "Bot",
+      "teamBadge": "Team {{team}}",
       "emptySeat": "Empty Seat",
       "addBot": "Add Bot",
       "removeBot": "Remove Bot",

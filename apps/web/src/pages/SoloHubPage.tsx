@@ -4,16 +4,22 @@ import {
   blackjackModule,
   cheatModule,
   dutchModule,
+  fammePModule,
   goFishModule,
   prezidanModule,
+  romiModule,
+  satatModule,
   solitaireModule,
   texasHoldemModule,
   type BlackjackConfig,
   type CheatConfig,
   type DutchConfig,
+  type FammePConfig,
   type GoFishConfig,
   type HoldemConfig,
   type PrezidanConfig,
+  type RomiConfig,
+  type SatatConfig,
   type SolitaireConfig,
 } from '@card-game/engine';
 import type { BotDifficulty } from '@card-game/bots';
@@ -45,11 +51,27 @@ const DutchTable = lazy(() =>
 const PrezidanTable = lazy(() =>
   import('../games/PrezidanTable.js').then((m) => ({ default: m.PrezidanTable })),
 );
+const SatatTable = lazy(() =>
+  import('../games/SatatTable.js').then((m) => ({ default: m.SatatTable })),
+);
+const RomiTable = lazy(() =>
+  import('../games/RomiTable.js').then((m) => ({ default: m.RomiTable })),
+);
+const FammePTable = lazy(() =>
+  import('../games/FammePTable.js').then((m) => ({ default: m.FammePTable })),
+);
 
-type SoloGameId = TutorialGameId | 'texas-holdem' | 'cheat' | 'dutch' | 'prezidan';
+type SoloGameId =
+  | TutorialGameId
+  | 'texas-holdem'
+  | 'cheat'
+  | 'dutch'
+  | 'prezidan'
+  | 'romi'
+  | 'famme-p';
 
 function isTutorialGame(id: SoloGameId): id is TutorialGameId {
-  return id === 'blackjack' || id === 'go-fish' || id === 'solitaire';
+  return id === 'blackjack' || id === 'go-fish' || id === 'solitaire' || id === 'satat';
 }
 
 interface GameCatalogItem {
@@ -118,6 +140,30 @@ const SOLO_GAMES: readonly GameCatalogItem[] = [
     maxSeats: 6,
     defaultSeats: 4,
   },
+  {
+    id: 'satat',
+    titleKey: 'games.satat.title',
+    taglineKey: 'games.satat.tagline',
+    minSeats: 4,
+    maxSeats: 4,
+    defaultSeats: 4,
+  },
+  {
+    id: 'romi',
+    titleKey: 'games.romi.title',
+    taglineKey: 'games.romi.tagline',
+    minSeats: 2,
+    maxSeats: 6,
+    defaultSeats: 3,
+  },
+  {
+    id: 'famme-p',
+    titleKey: 'games.fammeP.title',
+    taglineKey: 'games.fammeP.tagline',
+    minSeats: 2,
+    maxSeats: 8,
+    defaultSeats: 4,
+  },
 ];
 
 export function SoloHubPage() {
@@ -168,6 +214,21 @@ export function SoloHubPage() {
     () =>
       (prefs.savedGameConfigs['prezidan'] as PrezidanConfig | undefined) ??
       prezidanModule.defaultConfig,
+  );
+  const [satatConfig, setSatatConfig] = useState<SatatConfig>(
+    () =>
+      (prefs.savedGameConfigs['satat'] as SatatConfig | undefined) ??
+      satatModule.defaultConfig,
+  );
+  const [romiConfig, setRomiConfig] = useState<RomiConfig>(
+    () =>
+      (prefs.savedGameConfigs['romi'] as RomiConfig | undefined) ??
+      romiModule.defaultConfig,
+  );
+  const [fammePConfig, setFammePConfig] = useState<FammePConfig>(
+    () =>
+      (prefs.savedGameConfigs['famme-p'] as FammePConfig | undefined) ??
+      fammePModule.defaultConfig,
   );
 
   const openGameSetup = (game: GameCatalogItem) => {
@@ -408,13 +469,40 @@ export function SoloHubPage() {
                     prefs.saveGameConfig('dutch', next);
                   }}
                 />
-              ) : (
+              ) : activeCatalog.id === 'prezidan' ? (
                 <SettingsForm
                   schema={prezidanModule.configSchema}
                   value={prezConfig}
                   onChange={(next) => {
                     setPrezConfig(next);
                     prefs.saveGameConfig('prezidan', next);
+                  }}
+                />
+              ) : activeCatalog.id === 'satat' ? (
+                <SettingsForm
+                  schema={satatModule.configSchema}
+                  value={satatConfig}
+                  onChange={(next) => {
+                    setSatatConfig(next);
+                    prefs.saveGameConfig('satat', next);
+                  }}
+                />
+              ) : activeCatalog.id === 'romi' ? (
+                <SettingsForm
+                  schema={romiModule.configSchema}
+                  value={romiConfig}
+                  onChange={(next) => {
+                    setRomiConfig(next);
+                    prefs.saveGameConfig('romi', next);
+                  }}
+                />
+              ) : (
+                <SettingsForm
+                  schema={fammePModule.configSchema}
+                  value={fammePConfig}
+                  onChange={(next) => {
+                    setFammePConfig(next);
+                    prefs.saveGameConfig('famme-p', next);
                   }}
                 />
               )}
@@ -525,9 +613,32 @@ export function SoloHubPage() {
                 botDifficulty={botDifficulty}
                 isRanked={isRanked}
               />
-            ) : (
+            ) : activeCatalog.id === 'prezidan' ? (
               <PrezidanTable
                 config={prezConfig}
+                seatCount={seatCount}
+                botDifficulty={botDifficulty}
+                isRanked={isRanked}
+              />
+            ) : activeCatalog.id === 'satat' ? (
+              <SatatTable
+                config={satatConfig}
+                seatCount={seatCount}
+                botDifficulty={botDifficulty}
+                isRanked={isRanked}
+                practiceMode={practiceMode}
+                onDisablePractice={() => setPracticeMode(false)}
+              />
+            ) : activeCatalog.id === 'romi' ? (
+              <RomiTable
+                config={romiConfig}
+                seatCount={seatCount}
+                botDifficulty={botDifficulty}
+                isRanked={isRanked}
+              />
+            ) : (
+              <FammePTable
+                config={fammePConfig}
                 seatCount={seatCount}
                 botDifficulty={botDifficulty}
                 isRanked={isRanked}

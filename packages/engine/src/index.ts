@@ -11,4 +11,8 @@ export * from './games/texas-holdem.js';
 export * from './games/cheat.js';
 export * from './games/dutch.js';
 export * from './games/prezidan.js';
+export * from './shared/matching-melding.js';
+export * from './games/satat.js';
+export * from './games/romi.js';
+export * from './games/famme-p.js';
 export * from './tutorials/index.js';

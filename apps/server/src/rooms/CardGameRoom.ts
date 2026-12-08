@@ -6,6 +6,7 @@ import { getHintForGame, type HintLevel } from '@card-game/hints';
 import {
   EMOTE_IDS,
   QUICK_PHRASES,
+  SATAT_SIGNALS,
   SPECTATOR_VIEWER_ID,
   censorText,
   enforceRankedLobbySettings,
@@ -23,10 +24,12 @@ import {
   type RoomSeat,
   type RoomSnapshot,
   type RoomStatus,
+  type SatatSignalId,
   type SeatSwapRequest,
   type ServerEmoteMessage,
   type ServerGameStateMessage,
   type ServerHintResponseMessage,
+  type ServerSignalMessage,
   type SpectatorInfo,
   type TurnTimerState,
   type UserProfile,
@@ -46,6 +49,7 @@ export interface CardGameRoomCreateOptions {
   readonly turnTimerOverrideMs?: number;
   readonly reconnectGraceOverrideMs?: number;
   readonly snapWindowOverrideMs?: number;
+  readonly signalCooldownOverrideMs?: number;
 }
 
 export interface CardGameRoomJoinOptions {
@@ -92,6 +96,8 @@ export class CardGameRoom extends Room {
   private turnTimerOverrideMs?: number;
   private reconnectGraceOverrideMs?: number;
   private snapWindowOverrideMs?: number;
+  private signalCooldownOverrideMs?: number;
+  private readonly lastSignalTimeByUser = new Map<string, number>();
 
   // Live match runtime
   private gameModule: AnyGameModule | null = null;
@@ -120,9 +126,14 @@ export class CardGameRoom extends Room {
     this.turnTimerOverrideMs = options.turnTimerOverrideMs;
     this.reconnectGraceOverrideMs = options.reconnectGraceOverrideMs;
     this.snapWindowOverrideMs = options.snapWindowOverrideMs;
+    this.signalCooldownOverrideMs = options.signalCooldownOverrideMs;
 
     const rawLobby = lobbySettingsSchema.parse(options.lobbySettings ?? {});
-    this.lobbySettings = enforceRankedLobbySettings(rawLobby);
+    this.lobbySettings = enforceRankedLobbySettings(
+      rawLobby.gameId === 'satat'
+        ? { ...rawLobby, maxPlayers: 4, ranked: false }
+        : rawLobby,
+    );
 
     const mod = gameRegistry.get(this.lobbySettings.gameId);
     if (mod) {
@@ -150,10 +161,20 @@ export class CardGameRoom extends Room {
       connected: false,
       botControlled: false,
       timeoutCount: 0,
+      team: this.lobbySettings.gameId === 'satat' ? (seatIndex % 2 === 0 ? 'A' : 'B') : null,
     }));
 
+    this.syncSeatTeams();
     this.registerMessageHandlers();
     this.syncDirectory();
+  }
+
+  private syncSeatTeams(): void {
+    const isSatat = this.lobbySettings.gameId === 'satat';
+    this.seats = this.seats.map((s) => ({
+      ...s,
+      team: isSatat ? (s.seatIndex % 2 === 0 ? 'A' : 'B') : null,
+    }));
   }
 
   async onAuth(_client: Client, options: CardGameRoomJoinOptions): Promise<UserProfile> {
@@ -466,7 +487,11 @@ export class CardGameRoom extends Room {
           ...this.lobbySettings,
           ...(payload?.lobbySettings ?? {}),
         });
-        this.lobbySettings = enforceRankedLobbySettings(merged);
+        this.lobbySettings = enforceRankedLobbySettings(
+          merged.gameId === 'satat'
+            ? { ...merged, maxPlayers: 4, ranked: false }
+            : merged,
+        );
 
         const mod = gameRegistry.get(this.lobbySettings.gameId);
         if (mod) {
@@ -498,6 +523,7 @@ export class CardGameRoom extends Room {
         }
 
         this.seats = this.seats.map((s) => (s.isBot ? s : { ...s, ready: false }));
+        this.syncSeatTeams();
         this.broadcastSnapshot();
       },
     );
@@ -547,6 +573,7 @@ export class CardGameRoom extends Room {
             timeoutCount: 0,
           };
         }
+        this.syncSeatTeams();
         this.broadcastSnapshot();
       },
     );
@@ -829,6 +856,7 @@ export class CardGameRoom extends Room {
           if (seatA && seatB && seatA.userId === req.fromUserId && seatB.userId === req.toUserId) {
             this.seats[req.fromSeatIndex] = { ...seatB, seatIndex: req.fromSeatIndex };
             this.seats[req.toSeatIndex] = { ...seatA, seatIndex: req.toSeatIndex };
+            this.syncSeatTeams();
           }
         }
         this.broadcastSnapshot();
@@ -908,6 +936,75 @@ export class CardGameRoom extends Room {
         roomId: this.roomId,
       });
       client.send('report_ack', { targetUserId: payload.targetUserId });
+    });
+
+    this.onMessage('satat_signal', async (client, payload: { signal?: SatatSignalId }) => {
+      const user = this.userBySessionId.get(client.sessionId);
+      if (
+        !user ||
+        this.status !== 'started' ||
+        this.lobbySettings.gameId !== 'satat' ||
+        !payload?.signal ||
+        !SATAT_SIGNALS.includes(payload.signal)
+      ) {
+        return;
+      }
+      const seatIdx = this.seats.findIndex((s) => s.userId === user.id && !s.isBot);
+      if (seatIdx < 0) return;
+
+      const cooldownMs =
+        this.signalCooldownOverrideMs ??
+        Number((this.gameConfig.signalCooldownSec as number | undefined) ?? 5) * 1000;
+      const now = Date.now();
+      const prev = this.lastSignalTimeByUser.get(user.id) ?? 0;
+      if (now - prev < cooldownMs) {
+        client.send('room_error', { code: 'SIGNAL_RATE_LIMITED' });
+        return;
+      }
+      this.lastSignalTimeByUser.set(user.id, now);
+
+      const team: 'A' | 'B' = seatIdx % 2 === 0 ? 'A' : 'B';
+      const msg: ServerSignalMessage = {
+        id: randomUUID(),
+        userId: user.id,
+        name: user.name,
+        team,
+        signal: payload.signal,
+        timestamp: now,
+      };
+
+      const visibility =
+        (this.gameConfig.signalVisibility as 'everyone' | 'partner_only' | undefined) ??
+        'everyone';
+      if (visibility === 'partner_only') {
+        for (const s of this.seats) {
+          if (!s.userId) continue;
+          const sTeam: 'A' | 'B' = s.seatIndex % 2 === 0 ? 'A' : 'B';
+          if (sTeam !== team) continue;
+          const targetClient = this.clientsByUserId.get(s.userId);
+          if (targetClient) {
+            targetClient.send('satat_signal', msg);
+          }
+        }
+      } else {
+        this.broadcast('satat_signal', msg);
+      }
+
+      if (this.gameModule && this.gameState && this.gameRng) {
+        try {
+          const applied = this.gameModule.apply(
+            this.gameState,
+            { type: 'send_signal', player: user.id, signal: payload.signal },
+            this.gameRng,
+          );
+          this.gameState = applied.state;
+          if (applied.events.length > 0) {
+            await this.persistence.appendEvents(this.matchId, applied.events);
+          }
+        } catch {
+          // Ignore if phase does not accept signals
+        }
+      }
     });
   }
 
