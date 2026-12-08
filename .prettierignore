@@ -1,0 +1,9 @@
+dist
+node_modules
+.turbo
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+Prompt
+docs
